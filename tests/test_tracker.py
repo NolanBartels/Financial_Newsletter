@@ -5,6 +5,7 @@ import json
 import pytest
 
 from tracker import analyze as an
+from tracker import backtest, scorecard
 from tracker.collect import Matcher, parse_file, parse_filings, words_regex
 from tracker.evaluate import report, to_class
 from tracker.market import fundamentals, returns, tone_versus_price
@@ -197,3 +198,52 @@ def test_prices_never_reach_the_shareable_digest(tmp_path):
     public = "".join(f.read_text() for f in (tmp_path / "out").iterdir())
     assert "12.3" not in public and "45.6" not in public and "XLK" not in public
     assert "+45.6%" in (tmp_path / "private" / "latest-with-prices.html").read_text()
+
+
+RESULT = {"end": "2026-12-25", "investigate": ["Export controls", "Iranian drones"]}
+
+
+def test_scorecard_keeps_your_calls_when_the_week_is_rerun(tmp_path):
+    f = tmp_path / "s.csv"
+    assert [r["check_on"] for r in scorecard.add_week(f, RESULT, CONFIG)] == ["2027-01-22"] * 2
+    f.write_text(f.read_text().replace("affected countries?\",,", "affected countries?\",\"Guidance, cut\","))
+    rows = scorecard.add_week(f, RESULT, CONFIG)
+    assert len(rows) == 2 and rows[0]["call"] == "Guidance, cut"
+    s = scorecard.summary(rows, "2027-01-22")
+    assert [r["story"] for r in s["due"]] == ["Export controls"] and [r["story"] for r in s["uncalled"]] == ["Iranian drones"]
+
+
+def test_scorecard_rejects_unknown_results(tmp_path):
+    f = tmp_path / "s.csv"
+    scorecard.add_week(f, RESULT, CONFIG)
+    f.write_text(f.read_text().replace("2027-01-22,,", "2027-01-22,rihgt,"))
+    with pytest.raises(ValueError):
+        scorecard.load(f)
+
+
+def test_backtest_stage_uses_only_the_past():
+    counts, totals = [10] * 8 + [40] + [10] * 4, [1000] * 13
+    assert backtest.stages(counts, totals)[8] == "accelerating"
+    assert backtest.stages(counts[:9], totals[:9])[8] == "accelerating"
+
+
+def test_forward_return_starts_after_the_week_ends():
+    days = ["2026-01-02", "2026-01-05", "2026-01-06"]
+    p = {"A": list(zip(days, [50.0, 100.0, 110.0])), "F": list(zip(days, [1.0, 100.0, 101.0]))}
+    assert backtest.forward(p, "F", "A", "2026-01-02", 1) == pytest.approx(9)
+    assert backtest.forward(p, "F", "A", "2026-01-02", 2) is None
+
+
+def test_compare_finds_a_planted_effect_and_not_noise():
+    import random
+    rnd = random.Random(1)
+    flags = {"A": [rnd.random() < 0.3 for _ in range(60)]}
+    noise = [rnd.gauss(0, 1) for _ in range(60)]
+    assert backtest.compare(flags, {"A": [n + 5 * f for n, f in zip(noise, flags["A"])]})["chance"] < 0.05
+    assert backtest.compare(flags, {"A": noise})["chance"] > 0.05
+
+
+def test_persistence_counts_only_the_first_flag():
+    row = lambda c: {"stories": 1000, "terms": {"x": c}}
+    flagged, _ = backtest.persistence({"weeks": [row(c) for c in [20] * 8 + [60, 90, 20, 20]]}, 1)
+    assert flagged == [True]

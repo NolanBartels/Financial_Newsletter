@@ -2,7 +2,7 @@
 
 Builds a weekly digest of the terms gaining and losing attention in a sector, how the tone around them changed, and which holdings may be exposed. The first sector is technology: NVIDIA, Microsoft, AMD, Amazon, Alphabet and Broadcom.
 
-It gives research prompts. It is not investment advice, and nothing here has been tested against past returns.
+It gives research prompts. It is not investment advice, and no link to stock returns has been shown.
 
 ## Run it
 
@@ -13,7 +13,7 @@ export TIINGO_API_KEY="..."                    # optional, for stock prices; fre
 python -m tracker --end 2026-12-25
 ```
 
-The first run downloads nine weeks of news and the FinBERT model. Finished days and scores are cached in `data/`, so later weeks are quicker. The digest is written to `digests/` as a web page and as JSON. Keep every week's JSON: that record is what a later test against stock returns will need.
+The first run downloads nine weeks of news and the FinBERT model. Finished days and scores are cached in `data/`, so later weeks are quicker. The digest is written to `digests/` as a web page and as JSON. Keep every week's JSON as a record of what was flagged at the time.
 
 ## How it works
 
@@ -25,6 +25,35 @@ The first run downloads nine weeks of news and the FinBERT model. Finished days 
 6. **Map.** Each tracked term has a direct, indirect or negative link to each holding, set by hand in the config. The digest adds up how much of the portfolio is tied to each active story.
 7. **Compare.** Tone against each stock's return and the sector fund's (XLK), read together only when the tone change is larger than chance would usually produce. Revenue, gross margin and free cash flow come from SEC filings.
 8. **Pick.** The three stories most worth investigating, by size, growth and portfolio weight, each with a next question.
+
+## Keep score
+
+Each run adds the three flagged stories to `scorecard.csv` with a check date four weeks out.
+
+1. Write what you expect in `call`, before you know the answer.
+2. After `check_on`, set `result` to `right`, `wrong` or `too early`, and explain it in `what_happened`.
+
+The digest shows open calls, calls due for scoring and the running score. Stories without a call are never counted.
+
+## Does it work?
+
+`history/technology.json` holds weekly counts and tone for November 2025 to December 2026, which gives 52 testable weeks.
+
+**How long flagged stories last** (`python -m tracker.backtest`). Share of stories still at 1.5 times their old share of coverage or more:
+
+| Later | Flagged stories | Unflagged stories |
+|---|---|---|
+| 1 week | 51 of 107 (48%) | 13% |
+| 4 weeks | 37 of 101 (37%) | 15% |
+| 8 weeks | 26 of 95 (27%) | 17% |
+
+So a flag does pick out stories that stay bigger than usual, but about half cool off within a week.
+
+**What the stocks did next** (`python -m tracker.backtest --prices`). This needs your own `TIINGO_API_KEY`. It prints to your screen and saves nothing, because the free plan does not allow results made from its data to be stored or shared. Do not commit or publish what it prints.
+
+Both tests flatter the tracker somewhat: the tracked terms and exposure rules were chosen in December 2026, with the year already known. Automatically found phrases are not tested.
+
+To extend the history: `python -m tracker.history --start 2025-11-01 --end <last Friday>`.
 
 ## Change it
 

@@ -84,7 +84,17 @@ def pick_block(item, config, result, number, sample):
     return f"<div class='pick'><h3>{number}. <mark>{e(item['name'])}</mark> <span class='tag'>{item['stage']}</span></h3><p>{why}</p><p><strong>Check next:</strong> {e(ask)}</p>{link}</div>"
 
 
-def render(result, weights, filings, model, config, market=None, fundamentals=None, sample=True):
+def scorecard_block(card):
+    e, score = escape, card["score"]
+    done = sum(score.values())
+    out = ["<h2>Scorecard</h2>", f"<p>{score['right']} right, {score['wrong']} wrong, {score['too early']} too early.</p>" if done else "<p>No calls have been scored yet.</p>"]
+    for title, rows in (("Due for scoring", card["due"]), ("Still open", card["open"])):
+        if rows:
+            out.append(f"<h3>{title}</h3><ul>" + "".join(f"<li><strong>{e(r['story'])}</strong> ({day(r['week_ending'])}): {e(r['call'])} <small>Check on {day(r['check_on'])}.</small></li>" for r in rows) + "</ul>")
+    return "".join(out)
+
+
+def render(result, weights, filings, model, config, market=None, fundamentals=None, sample=True, card=None):
     e = escape
     by_name = {x["name"]: x for x in result["terms"] + result["new_phrases"]}
     out = [f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -164,6 +174,9 @@ def render(result, weights, filings, model, config, market=None, fundamentals=No
         out.append("<p>Filed this week:</p><ul>" + "".join(f"<li>{f['ticker']} <a href='{e(f['url'], quote=True)}'>{e(f['form'])}</a>, {day(f['date'])}{': ' + e(f['about']) if f['about'] else ''}</li>" for f in filings) + "</ul>")
     elif filings is not None:
         out.append("<p>None of the holdings filed an 8-K, 10-Q or 10-K this week.</p>")
+
+    if card:
+        out.append(scorecard_block(card))
 
     quiet = [t["name"] for t in result["terms"] if t not in moved]
     out.append(f"<h2>How to read this</h2><p>Each term's share of sector stories is compared with its average over the previous eight weeks, so a quiet week does not look like a fall. "

@@ -10,6 +10,7 @@ from .analyze import BASELINE_WEEKS, analyze
 from .collect import collect_filings, collect_news
 from .market import fetch_fundamentals, fetch_prices, returns
 from .report import render
+from .scorecard import add_week, summary
 from .sentiment import FINBERT, cached, get_scorer
 
 
@@ -22,6 +23,7 @@ def main():
     p.add_argument("--model", default=FINBERT, help='a Hugging Face sentiment model, or "lexicon"')
     p.add_argument("--data", default="data")
     p.add_argument("--out", default="digests")
+    p.add_argument("--scorecard", default="scorecard.csv")
     p.add_argument("--private", default="private", help="folder for the copy with stock prices, which must not be shared")
     a = p.parse_args()
 
@@ -46,14 +48,15 @@ def main():
         print("TIINGO_API_KEY is not set, so stock prices are skipped")
 
     result = analyze(config, days, scorer, weights)
-    write_digests(a, result, weights, filings, config, market, financials)
+    card = summary(add_week(a.scorecard, result, config), str(a.end))
+    write_digests(a, result, weights, filings, config, market, financials, card)
 
 
-def write_digests(a, result, weights, filings, config, market, financials):
+def write_digests(a, result, weights, filings, config, market, financials, card=None):
     """The shareable digest never holds prices: Tiingo's free plan does not allow sharing or storing them."""
     Path(a.out).mkdir(exist_ok=True)
     stem = Path(a.out) / f"{a.end}-{config['sector'].lower()}"
-    page = lambda prices: render(result, weights, filings, a.model, config, prices, financials, "sample" in Path(a.portfolio).name)
+    page = lambda prices: render(result, weights, filings, a.model, config, prices, financials, "sample" in Path(a.portfolio).name, card)
     stem.with_suffix(".html").write_text(page(None))
     stem.with_suffix(".json").write_text(json.dumps({**result, "filings": filings, "fundamentals": financials, "model": a.model}, indent=1))
     print(f"wrote {stem}.html and {stem}.json")
