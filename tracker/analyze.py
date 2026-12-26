@@ -138,6 +138,51 @@ def discover(weeks, blocked, tracked, limit=12):
     return kept[:limit], dict(part_of)
 
 
+def stage(counts, totals):
+    """Where a story is in its run. A peak is not labelled, because it only shows afterwards.
+
+    new           hardly mentioned in the previous eight weeks
+    accelerating  well above its usual share, and higher than last week
+    fading        spiked in the last three weeks, now at half that share or less
+    """
+    s = shift(counts, totals)
+    rates = [c / t for c, t in zip(counts, totals)]
+    if s["count"] >= MIN_STORIES and s["growth"] >= MIN_NEW_GROWTH and max(counts[:-1]) < 10:
+        return "new"
+    if s["count"] >= MIN_STORIES and s["growth"] >= MIN_GROWTH and s["z"] >= 1.5 and rates[-1] > rates[-2]:
+        return "accelerating"
+    recent = max(range(-4, -1), key=lambda i: rates[i])
+    earlier = sum(rates[:-4]) / len(rates[:-4])
+    if counts[recent] >= MIN_STORIES and rates[recent] >= MIN_GROWTH * earlier and rates[-1] <= rates[recent] / 2:
+        return "fading"
+    return "steady"
+
+
+def concentration(terms, weights):
+    """Share of the portfolio tied to each active story. It rests on the hand-set exposure map."""
+    rows = []
+    for t in terms:
+        if t["stage"] in ("new", "accelerating") and t["exposure"]:
+            held = {k: e["type"] for k, e in t["exposure"].items() if weights.get(k)}
+            rows.append({"term": t["name"], "stage": t["stage"], "weight": sum(weights[k] for k in held),
+                         "negative_weight": sum(weights[k] for k, e in held.items() if e == "negative"),
+                         "holdings": sorted(held, key=lambda k: -weights[k])})
+    return sorted(rows, key=lambda r: -r["weight"])
+
+
+def to_investigate(terms, new, weights, limit=3):
+    """Pick the biggest stories, favoring those tied to more of the portfolio, one per set of articles."""
+    def linked(x):
+        return x["exposure"] if x.get("exposure") else [t for t, v in x["co_mentions"].items() if v >= 0.25]
+    active = [x for x in terms + new if x["stage"] in ("new", "accelerating")]
+    value = lambda x: math.log2(min(x["growth"], 16)) * math.sqrt(x["count"]) * (0.5 + sum(weights.get(t, 0) for t in linked(x)) / 100)
+    picked = []
+    for x in sorted(active, key=lambda x: -value(x)):
+        if all(len(x["urls"] & p["urls"]) < 0.3 * min(len(x["urls"]), len(p["urls"])) for p in picked):
+            picked.append(x)
+    return [x["name"] for x in picked[:limit]]
+
+
 def tone_shift(scores_by_week):
     """Net tone runs from -1 to +1. A shift needs enough stories and a change above twice its error."""
     now, base = scores_by_week[-1], [x for w in scores_by_week[:-1] for x in w]
@@ -160,7 +205,7 @@ def lean(exposure, volume, tone):
     return "unclear"
 
 
-def analyze(config, days, scorer, per_week=150):
+def analyze(config, days, scorer, weights, per_week=150):
     n_weeks = BASELINE_WEEKS + 1
     if len(days) != 7 * n_weeks:
         raise ValueError(f"need {7 * n_weeks} days, got {len(days)}")
@@ -190,7 +235,8 @@ def analyze(config, days, scorer, per_week=150):
 
     def summarize(kind, name):
         job = jobs[kind, name]
-        s = shift([len(hits) for hits, _ in job], totals)
+        counts = [len(hits) for hits, _ in job]
+        s = shift(counts, totals)
         hits = job[-1][0]
         outlets = len(set().union(*(h["domains"] for h in hits))) if hits else 0
         tone = tone_shift([[sum(score[x] for x in sents) / len(sents) for sents in sample if sents] for _, sample in job])
@@ -200,7 +246,10 @@ def analyze(config, days, scorer, per_week=150):
         ranked = sorted(hits, key=lambda h: (-bool(rx.search(h["title"])), -len(h["domains"]), h["url"]))
         links = [{k: h[k] for k in ("title", "outlet", "url")} for h in ranked[:3]]
         share = {t: sum(t in h["tickers"] for h in hits) / len(hits) for t in company_rx} if hits else {}
-        return {"name": name, **s, "outlets": outlets, "volume": volume, "tone": tone, "links": links,
+        if kind == "found":   # show "Neel Nanda", not "neel nanda"
+            spellings = Counter(m for h in hits for m in rx.findall(h["desc"]) or rx.findall(h["title"]))
+            name = spellings.most_common(1)[0][0]
+        return {"name": name, **s, "outlets": outlets, "volume": volume, "stage": stage(counts, totals), "urls": {h["url"] for h in hits}, "tone": tone, "links": links,
                 "co_mentions": {t: round(v, 2) for t, v in sorted(share.items(), key=lambda x: -x[1]) if v >= 0.1}}
 
     terms = [summarize("term", n) for n in trackers]
@@ -208,9 +257,14 @@ def analyze(config, days, scorer, per_week=150):
         t["related"] = part_of.get(t["name"], [])[:4]
         t["exposure"] = {k: {"type": e, "lean": lean(e, t["volume"], t["tone"])} for k, e in config["terms"][t["name"]]["exposure"].items()}
     new = [{**summarize("found", f["term"]), "related": f["related"][:4]} for f in found]
-    return {"sector": config["sector"], "start": days[-7]["date"], "end": days[-1]["date"],
-            "stories": totals[-1], "stories_by_week": totals, "articles_scanned": sum(d["english_articles"] for d in days[-7:]),
-            "terms": terms, "new_phrases": new, "companies": [summarize("company", t) for t in company_rx]}
+    companies = [summarize("company", t) for t in company_rx]
+    result = {"sector": config["sector"], "start": days[-7]["date"], "end": days[-1]["date"],
+              "stories": totals[-1], "stories_by_week": totals, "articles_scanned": sum(d["english_articles"] for d in days[-7:]),
+              "investigate": to_investigate(terms, new, weights), "concentration": concentration(terms, weights),
+              "terms": terms, "new_phrases": new, "companies": companies}
+    for x in terms + new + companies:
+        del x["urls"]
+    return result
 
 
 def hash_key(url):

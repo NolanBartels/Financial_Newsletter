@@ -7,6 +7,7 @@ import pytest
 from tracker import analyze as an
 from tracker.collect import Matcher, parse_file, parse_filings, words_regex
 from tracker.evaluate import report, to_class
+from tracker.market import fundamentals, returns, tone_versus_price
 from tracker.report import render
 from tracker.sentiment import cached, lexicon
 
@@ -108,17 +109,17 @@ def make_days():
 
 
 def test_whole_run_finds_a_new_phrase_and_escapes_html():
-    r = an.analyze(CONFIG, make_days(), lexicon)
-    assert any("liquid cooling" in [p["name"], *p["related"]] for p in r["new_phrases"])
+    r = an.analyze(CONFIG, make_days(), lexicon, {"NVDA": 25.0})
+    assert any("liquid cooling" in [p["name"].lower(), *p["related"]] for p in r["new_phrases"])
     assert next(t for t in r["terms"] if t["name"] == "Export controls")["volume"] == "rising"
-    page = render(r, {"NVDA": 25.0}, [], "lexicon")
+    page = render(r, {"NVDA": 25.0}, [], "lexicon", CONFIG)
     assert "<b>recall" not in page and "&lt;b&gt;recall" in page
-    assert "None of the six filed" in page
+    assert "None of the holdings filed" in page
 
 
 def test_wrong_number_of_days_is_refused():
     with pytest.raises(ValueError):
-        an.analyze(CONFIG, make_days()[:-1], lexicon)
+        an.analyze(CONFIG, make_days()[:-1], lexicon, {})
 
 
 def test_cache_scores_each_sentence_once(tmp_path):
@@ -126,3 +127,60 @@ def test_cache_scores_each_sentence_once(tmp_path):
     score = cached(lambda xs: asked.extend(xs) or [0.5] * len(xs), tmp_path / "s.json")
     assert score(["a", "b"]) == [0.5, 0.5] and score(["b", "c"]) == [0.5, 0.5]
     assert asked == ["a", "b", "c"]
+
+
+def test_stage_on_real_week_shapes():
+    totals = [1000] * 9
+    assert an.stage([3, 2, 14, 30, 24, 40, 24, 30, 106], totals) == "accelerating"
+    assert an.stage([0, 0, 0, 0, 0, 0, 0, 1, 40], totals) == "new"
+    assert an.stage([28, 12, 10, 9, 9, 13, 12, 45, 11], totals) == "fading"
+    assert an.stage([30] * 9, totals) == "steady"
+    assert an.stage([0] * 8 + [6], totals) == "steady"
+
+
+def test_concentration_adds_weights_and_skips_fading():
+    t = lambda name, st: {"name": name, "stage": st, "exposure": {"NVDA": {"type": "negative"}, "AMD": {"type": "direct"}, "XYZ": {"type": "direct"}}}
+    rows = an.concentration([t("a", "accelerating"), t("b", "fading")], {"NVDA": 25, "AMD": 10})
+    assert [(r["term"], r["weight"], r["negative_weight"], r["holdings"]) for r in rows] == [("a", 35, 25, ["NVDA", "AMD"])]
+
+
+def test_investigate_skips_the_same_articles_twice():
+    x = lambda n, urls, c: {"name": n, "urls": urls, "count": c, "growth": 8, "stage": "new", "co_mentions": {}, "exposure": {}}
+    assert an.to_investigate([x("a", {1, 2, 3}, 90)], [x("b", {2, 3}, 50), x("c", {9}, 30)], {}) == ["a", "c"]
+
+
+def test_returns_use_the_last_close_before_a_holiday():
+    end = dt.date(2026, 12, 25)
+    prices = {"NVDA": [("2026-12-18", 100.0), ("2026-12-24", 110.0), ("2026-12-28", 999.0)], "XLK": [("2026-12-18", 50.0), ("2026-12-24", 51.0)]}
+    r = returns(prices, end, "XLK")["holdings"]["NVDA"]
+    assert r["1w"]["return"] == pytest.approx(10) and r["1w"]["vs_sector"] == pytest.approx(8)
+    assert r["12w"] == {"return": None, "vs_sector": None}
+
+
+def test_tone_versus_price_needs_a_real_shift():
+    week = {"return": 2.0, "vs_sector": 1.5}
+    assert tone_versus_price({"shifted": False, "change": -0.5}, week) is None
+    assert tone_versus_price({"shifted": True, "change": -0.5}, week) == "tone worsened but the stock beat its sector"
+    assert tone_versus_price({"shifted": True, "change": -0.5}, None) is None
+
+
+def test_fundamentals_split_year_to_date_and_ignore_later_filings():
+    f = lambda s, e, v, filed: {"start": s, "end": e, "val": v, "filed": filed}
+    usd = lambda *x: {"units": {"USD": list(x)}}
+    facts = {"facts": {"us-gaap": {
+        "Revenues": usd(f("2026-01-01", "2026-06-30", 200, "2026-07-30"), f("2026-01-01", "2026-09-30", 320, "2026-10-30"),
+                        f("2025-07-01", "2025-09-30", 100, "2025-10-30"), f("2026-10-01", "2026-12-31", 999, "2027-01-30")),
+        "CostOfRevenue": usd(f("2026-07-01", "2026-09-30", 60, "2026-10-30")),
+        "NetCashProvidedByUsedInOperatingActivities": usd(f("2026-07-01", "2026-09-30", 50, "2026-10-30")),
+        "PaymentsToAcquireProductiveAssets": usd(f("2026-07-01", "2026-09-30", 70, "2026-10-30"))}}}
+    r = fundamentals(facts, "2026-12-25")
+    assert r["quarter_end"] == "2026-09-30" and r["now"]["revenue"] == 120 and r["revenue_growth"] == pytest.approx(0.2)
+    assert r["now"]["gross_margin"] == 0.5 and r["now"]["free_cash_flow"] == -20 and r["year_ago"]["gross_margin"] is None
+
+
+def test_page_with_prices_and_financials():
+    r = an.analyze(CONFIG, make_days(), lexicon, {"NVDA": 25.0})
+    one = {"return": 1.0, "vs_sector": -2.0}
+    market = {"benchmark": "XLK", "holdings": {"NVDA": {"1w": one, "4w": one, "12w": {"return": None, "vs_sector": None}}}}
+    page = render(r, {"NVDA": 25.0}, None, "lexicon", CONFIG, market, None)
+    assert "vs XLK" in page and "-2.0%" in page and "Check next:" in page

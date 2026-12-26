@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .analyze import BASELINE_WEEKS, analyze
 from .collect import collect_filings, collect_news
+from .market import fetch_fundamentals, fetch_prices, returns
 from .report import render
 from .sentiment import FINBERT, cached, get_scorer
 
@@ -33,14 +34,21 @@ def main():
 
     agent = os.environ.get("SEC_USER_AGENT")
     filings = collect_filings(config, a.end - dt.timedelta(6), a.end, agent) if agent else None
+    financials = fetch_fundamentals(config, a.end, agent) if agent else None
     if not agent:
-        print("SEC_USER_AGENT is not set, so filings are skipped")
+        print("SEC_USER_AGENT is not set, so filings and company financials are skipped")
 
-    result = analyze(config, days, scorer)
+    key, market = os.environ.get("TIINGO_API_KEY"), None
+    if key:
+        market = returns(fetch_prices([*config["companies"], config["benchmark"]], a.end, key), a.end, config["benchmark"])
+    else:
+        print("TIINGO_API_KEY is not set, so stock prices are skipped")
+
+    result = analyze(config, days, scorer, weights)
     Path(a.out).mkdir(exist_ok=True)
     stem = Path(a.out) / f"{a.end}-{config['sector'].lower()}"
-    stem.with_suffix(".html").write_text(render(result, weights, filings, a.model, "sample" in Path(a.portfolio).name))
-    stem.with_suffix(".json").write_text(json.dumps({**result, "filings": filings, "model": a.model}, indent=1))
+    stem.with_suffix(".html").write_text(render(result, weights, filings, a.model, config, market, financials, "sample" in Path(a.portfolio).name))
+    stem.with_suffix(".json").write_text(json.dumps({**result, "filings": filings, "fundamentals": financials, "prices": market, "model": a.model}, indent=1))
     print(f"wrote {stem}.html and {stem}.json")
 
 

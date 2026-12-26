@@ -15,6 +15,48 @@
   5591
  ],
  "articles_scanned": 757557,
+ "investigate": [
+  "Export controls",
+  "Neel Nanda",
+  "Iranian drones"
+ ],
+ "concentration": [
+  {
+   "term": "Data center power",
+   "stage": "accelerating",
+   "weight": 90.0,
+   "negative_weight": 55.0,
+   "holdings": [
+    "NVDA",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "AMD"
+   ]
+  },
+  {
+   "term": "AI regulation",
+   "stage": "accelerating",
+   "weight": 55.0,
+   "negative_weight": 55.0,
+   "holdings": [
+    "MSFT",
+    "GOOGL",
+    "AMZN"
+   ]
+  },
+  {
+   "term": "Export controls",
+   "stage": "accelerating",
+   "weight": 45.0,
+   "negative_weight": 45.0,
+   "holdings": [
+    "NVDA",
+    "AMD",
+    "AVGO"
+   ]
+  }
+ ],
  "terms": [
   {
    "name": "AI infrastructure",
@@ -36,6 +78,7 @@
    ],
    "outlets": 31,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.2234280769713223,
     "base_tone": 0.1933843833462173,
@@ -111,6 +154,7 @@
    ],
    "outlets": 2,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.342595960944891,
     "base_tone": -0.2806773489848722,
@@ -182,6 +226,7 @@
    ],
    "outlets": 13,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.17237773064213494,
     "base_tone": -0.2296854187704575,
@@ -259,6 +304,7 @@
    ],
    "outlets": 11,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.25811827058593434,
     "base_tone": 0.01836674488902859,
@@ -334,6 +380,7 @@
    ],
    "outlets": 57,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.0512370177027252,
     "base_tone": 0.08824032994746284,
@@ -407,6 +454,7 @@
    ],
    "outlets": 117,
    "volume": "rising",
+   "stage": "accelerating",
    "tone": {
     "tone": 0.0752143802147516,
     "base_tone": 0.07420568232529935,
@@ -476,6 +524,7 @@
    ],
    "outlets": 74,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.5160420946046418,
     "base_tone": -0.42837279800066563,
@@ -541,6 +590,7 @@
    ],
    "outlets": 642,
    "volume": "rising",
+   "stage": "accelerating",
    "tone": {
     "tone": -0.27006971480117903,
     "base_tone": -0.3684701938175439,
@@ -609,6 +659,7 @@
    ],
    "outlets": 30,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.0038473535743024615,
     "base_tone": -0.2536188317174764,
@@ -676,6 +727,7 @@
    ],
    "outlets": 13,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.1914709411561489,
     "base_tone": 0.3093456251320438,
@@ -750,6 +802,7 @@
    ],
    "outlets": 36,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.20362424771728865,
     "base_tone": 0.12218282523050826,
@@ -810,6 +863,7 @@
    ],
    "outlets": 15,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.06638560044978346,
     "base_tone": 0.07202869779380258,
@@ -874,6 +928,7 @@
    ],
    "outlets": 3,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.17065298557281494,
     "base_tone": -0.39038504949256553,
@@ -937,6 +992,7 @@
    ],
    "outlets": 9,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.6215598838669913,
     "base_tone": -0.4409448748373467,
@@ -1006,6 +1062,7 @@
    ],
    "outlets": 44,
    "volume": "steady",
+   "stage": "accelerating",
    "tone": {
     "tone": -0.597868304396438,
     "base_tone": -0.2130181044249714,
@@ -1069,6 +1126,7 @@
    ],
    "outlets": 4,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.2063110456801951,
     "base_tone": -0.48263036588636726,
@@ -1134,6 +1192,7 @@
    ],
    "outlets": 48,
    "volume": "steady",
+   "stage": "fading",
    "tone": {
     "tone": -0.026561625075584416,
     "base_tone": 0.17384624553889763,
@@ -1199,6 +1258,7 @@
    ],
    "outlets": 120,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.08408101489219595,
     "base_tone": 0.16742532113281358,
@@ -1268,6 +1328,7 @@
    ],
    "outlets": 9,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.9072269554491397,
     "base_tone": -0.8344151627130901,
@@ -1334,6 +1395,7 @@
    ],
    "outlets": 217,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.40483286785184114,
     "base_tone": -0.4783924354952163,
@@ -1403,6 +1465,7 @@
    ],
    "outlets": 143,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.6944889141435641,
     "base_tone": -0.6388559451857047,
@@ -1466,6 +1529,7 @@
    ],
    "outlets": 13,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.4283849630886927,
     "base_tone": 0.29380891566626477,
@@ -1534,6 +1598,7 @@
    ],
    "outlets": 18,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.33614123426377773,
     "base_tone": 0.25318411535176094,
@@ -1597,6 +1662,7 @@
    ],
    "outlets": 3,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.4396244906820357,
     "base_tone": 0.07256590315632315,
@@ -1660,6 +1726,7 @@
    ],
    "outlets": 4,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.23272433457896113,
     "base_tone": 0.24620240521099832,
@@ -1728,6 +1795,7 @@
    ],
    "outlets": 2,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.8499224931001663,
     "base_tone": 0.15021633245050908,
@@ -1792,6 +1860,7 @@
    ],
    "outlets": 3,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.5708582550287247,
     "base_tone": 0.5414820684397474,
@@ -1843,6 +1912,7 @@
    ],
    "outlets": 34,
    "volume": "rising",
+   "stage": "accelerating",
    "tone": {
     "tone": -0.8425161364887442,
     "base_tone": -0.6534576707108076,
@@ -1896,6 +1966,7 @@
    ],
    "outlets": 9,
    "volume": "steady",
+   "stage": "fading",
    "tone": {
     "tone": -0.018777037886056034,
     "base_tone": -0.25574088097421516,
@@ -1971,6 +2042,7 @@
    ],
    "outlets": 2,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.9248661398887634,
     "base_tone": -0.14456948329461738,
@@ -1994,7 +2066,7 @@
  ],
  "new_phrases": [
   {
-   "name": "neel nanda",
+   "name": "Neel Nanda",
    "count": 69,
    "per_1000": 12.341262743695223,
    "base_per_1000": 0.09098629139876258,
@@ -2013,6 +2085,7 @@
    ],
    "outlets": 64,
    "volume": "rising",
+   "stage": "new",
    "tone": {
     "tone": -0.5915503184387577,
     "base_tone": -0.4923159073417385,
@@ -2048,7 +2121,7 @@
    ]
   },
   {
-   "name": "iranian drones",
+   "name": "Iranian drones",
    "count": 43,
    "per_1000": 7.690931854766589,
    "base_per_1000": 0.012384821163182402,
@@ -2067,6 +2140,7 @@
    ],
    "outlets": 88,
    "volume": "rising",
+   "stage": "new",
    "tone": {
     "tone": -0.44541228330123794,
     "base_tone": -0.8501979112625122,
@@ -2102,7 +2176,7 @@
    ]
   },
   {
-   "name": "kathy hochul",
+   "name": "Kathy Hochul",
    "count": 20,
    "per_1000": 3.5771776068681813,
    "base_per_1000": 0.1433670866183773,
@@ -2121,6 +2195,7 @@
    ],
    "outlets": 15,
    "volume": "rising",
+   "stage": "new",
    "tone": {
     "tone": -0.15602188743650913,
     "base_tone": 0.014859638549387455,
@@ -2170,6 +2245,7 @@
    ],
    "outlets": 1022,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.20555278537587987,
     "base_tone": -0.21719866534190563,
@@ -2218,6 +2294,7 @@
    ],
    "outlets": 463,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.2061917296383116,
     "base_tone": -0.23513442234291385,
@@ -2266,6 +2343,7 @@
    ],
    "outlets": 62,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.11461693179059439,
     "base_tone": 0.11739666387796235,
@@ -2315,6 +2393,7 @@
    ],
    "outlets": 1421,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.06113612779726585,
     "base_tone": -0.010309585919138043,
@@ -2363,6 +2442,7 @@
    ],
    "outlets": 1301,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": -0.0651608286321991,
     "base_tone": -0.026806482915870018,
@@ -2411,6 +2491,7 @@
    ],
    "outlets": 26,
    "volume": "steady",
+   "stage": "steady",
    "tone": {
     "tone": 0.06843566476966434,
     "base_tone": 0.09972865320971747,
@@ -2442,5 +2523,104 @@
   }
  ],
  "filings": [],
+ "fundamentals": {
+  "NVDA": {
+   "quarter_end": "2026-10-25",
+   "revenue_growth": 1.032136968038452,
+   "now": {
+    "revenue": 115844000000,
+    "capex": 4422000000,
+    "gross_margin": 0.748213114188046,
+    "free_cash_flow": 43832000000
+   },
+   "year_ago": {
+    "revenue": 57006000000,
+    "capex": 1636000000,
+    "gross_margin": 0.7341157071185489,
+    "free_cash_flow": 22115000000
+   }
+  },
+  "MSFT": {
+   "quarter_end": "2026-09-30",
+   "revenue_growth": 0.18804475171552526,
+   "now": {
+    "revenue": 92279000000,
+    "capex": 39367000000,
+    "gross_margin": 0.6779332242438691,
+    "free_cash_flow": 18633000000
+   },
+   "year_ago": {
+    "revenue": 77673000000,
+    "capex": 19394000000,
+    "gross_margin": 0.6904587179586213,
+    "free_cash_flow": 25663000000
+   }
+  },
+  "AMD": {
+   "quarter_end": "2026-09-26",
+   "revenue_growth": 0.4467878001297858,
+   "now": {
+    "revenue": 13377000000,
+    "capex": 648000000,
+    "gross_margin": 0.5389848246991105,
+    "free_cash_flow": 554000000
+   },
+   "year_ago": {
+    "revenue": 9246000000,
+    "capex": 258000000,
+    "gross_margin": 0.5169803158122431,
+    "free_cash_flow": 1901000000
+   }
+  },
+  "AMZN": {
+   "quarter_end": "2026-09-30",
+   "revenue_growth": 0.1208587492853932,
+   "now": {
+    "revenue": 201944000000,
+    "capex": 77259000000,
+    "gross_margin": 0.5316870023372816,
+    "free_cash_flow": -34837000000
+   },
+   "year_ago": {
+    "revenue": 180169000000,
+    "capex": 35095000000,
+    "gross_margin": 0.5078509621522015,
+    "free_cash_flow": 430000000
+   }
+  },
+  "GOOGL": {
+   "quarter_end": "2026-09-30",
+   "revenue_growth": 0.246526488577961,
+   "now": {
+    "revenue": 127577000000,
+    "capex": 51355000000,
+    "gross_margin": 0.5969571317714008,
+    "free_cash_flow": -9065000000
+   },
+   "year_ago": {
+    "revenue": 102346000000,
+    "capex": 23953000000,
+    "gross_margin": 0.5957927031833193,
+    "free_cash_flow": 24461000000
+   }
+  },
+  "AVGO": {
+   "quarter_end": "2026-11-01",
+   "revenue_growth": 0.9673605328892589,
+   "now": {
+    "revenue": 35442000000,
+    "capex": 945000000,
+    "gross_margin": 0.6767394616556628,
+    "free_cash_flow": 13344000000
+   },
+   "year_ago": {
+    "revenue": 18015000000,
+    "capex": 237000000,
+    "gross_margin": 0.6799333888426311,
+    "free_cash_flow": 7466000000
+   }
+  }
+ },
+ "prices": null,
  "model": "ProsusAI/finbert"
 }

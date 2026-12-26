@@ -9,10 +9,11 @@ It gives research prompts. It is not investment advice, and nothing here has bee
 ```sh
 pip install -r requirements.txt
 export SEC_USER_AGENT="your name your@email"   # the SEC asks for a contact; without it, filings are skipped
+export TIINGO_API_KEY="..."                    # optional, for stock prices; free personal key from tiingo.com
 python -m tracker --end 2026-12-25
 ```
 
-The first run downloads nine weeks of news and the FinBERT model. Finished days and scores are cached in `data/`, so later weeks are quicker. The digest is written to `digests/` as a web page and as JSON.
+The first run downloads nine weeks of news and the FinBERT model. Finished days and scores are cached in `data/`, so later weeks are quicker. The digest is written to `digests/` as a web page and as JSON. Keep every week's JSON: that record is what a later test against stock returns will need.
 
 ## How it works
 
@@ -20,11 +21,14 @@ The first run downloads nine weeks of news and the FinBERT model. Finished days 
 2. **Count.** Copies of the same headline count once. Each term's share of sector stories is compared with its average over the previous eight weeks.
 3. **Discover.** Two- and three-word phrases that jumped, even if they are not on the tracked list.
 4. **Score.** The original sentence around each term, from -1 to +1. At most 150 stories per term per week are scored.
-5. **Map.** Each tracked term has a direct, indirect or negative link to each holding, set by hand in the config.
+5. **Stage.** New (hardly seen before), accelerating (at least 1.5 times usual and higher than last week) or fading (at most half its recent high).
+6. **Map.** Each tracked term has a direct, indirect or negative link to each holding, set by hand in the config. The digest adds up how much of the portfolio is tied to each active story.
+7. **Compare.** Tone against each stock's return and the sector fund's (XLK), read together only when the tone change is larger than chance would usually produce. Revenue, gross margin and free cash flow come from SEC filings.
+8. **Pick.** The three stories most worth investigating, by size, growth and portfolio weight, each with a next question.
 
 ## Change it
 
-- `config/technology.json`: companies, tracked terms, exposure and noise filters. Copy it for another sector and pass `--config`.
+- `config/technology.json`: companies, tracked terms, their next questions, exposure and noise filters. Copy it for another sector and pass `--config`.
 - `config/sample_portfolio.csv`: made-up weights. Keep real holdings out of a public repository and pass `--portfolio`.
 - `--model`: another Hugging Face model with positive and negative labels, or `lexicon` for a small built-in word list.
 
@@ -41,7 +45,7 @@ FinBERT often reads neutral news as positive or negative (27 of 53 neutral sente
 
 ## Licences
 
-FinBERT (`ProsusAI/finbert`) is CC BY-NC-SA 4.0, which does not allow commercial use. Check this before using it in anything that earns money. GDELT allows any use with a citation and link.
+FinBERT (`ProsusAI/finbert`) is CC BY-NC-SA 4.0, which does not allow commercial use. Check this before using it in anything that earns money. GDELT allows any use with a citation and link. Tiingo's free plan is for personal use, so read its terms before publishing its prices.
 
 ## Tests
 
