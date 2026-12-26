@@ -5,11 +5,13 @@ import json
 import pytest
 
 from tracker import analyze as an
-from tracker import backtest, scorecard
+from tracker import backtest, forecasts
 from tracker.collect import Matcher, parse_file, parse_filings, words_regex
 from tracker.evaluate import report, to_class
 from tracker.market import fundamentals, returns, tone_versus_price
+from tracker.practice import questions
 from tracker.report import render
+from tracker.scenario import cases
 from tracker.sentiment import cached, lexicon
 
 CONFIG = json.load(open("config/technology.json"))
@@ -200,25 +202,64 @@ def test_prices_never_reach_the_shareable_digest(tmp_path):
     assert "+45.6%" in (tmp_path / "private" / "latest-with-prices.html").read_text()
 
 
-RESULT = {"end": "2026-12-25", "investigate": ["Export controls", "Iranian drones"]}
+def week(end, **now):
+    """A digest where each term ran at 10 per 1,000 for eight weeks, then at the given share."""
+    return {"end": end, "stories": 5000, "terms": [{"name": n, "history": [10.0] * 8 + [v], "growth": v / 10, "count": 5 * v,
+                                                    "stage": "accelerating" if v >= 15 else "steady"} for n, v in now.items()]}
 
 
-def test_scorecard_keeps_your_calls_when_the_week_is_rerun(tmp_path):
-    f = tmp_path / "s.csv"
-    assert [r["check_on"] for r in scorecard.add_week(f, RESULT, CONFIG)] == ["2027-01-22"] * 2
-    f.write_text(f.read_text().replace("affected countries?\",,", "affected countries?\",\"Guidance, cut\","))
-    rows = scorecard.add_week(f, RESULT, CONFIG)
-    assert len(rows) == 2 and rows[0]["call"] == "Guidance, cut"
-    s = scorecard.summary(rows, "2027-01-22")
-    assert [r["story"] for r in s["due"]] == ["Export controls"] and [r["story"] for r in s["uncalled"]] == ["Iranian drones"]
+BASE = {True: 0.48, False: 0.13}
 
 
-def test_scorecard_rejects_unknown_results(tmp_path):
-    f = tmp_path / "s.csv"
-    scorecard.add_week(f, RESULT, CONFIG)
-    f.write_text(f.read_text().replace("2027-01-22,,", "2027-01-22,rihgt,"))
+def test_forecast_is_settled_from_the_next_digest_and_scored(tmp_path):
+    f = tmp_path / "f.csv"
+    rows = forecasts.update(f, week("2026-12-25", Chips=50, Power=20, Quiet=9), BASE)
+    assert [(r["story"], r["threshold"], r["base_rate"], r["check_on"]) for r in rows] == [
+        ("Chips", 15.0, 48, "2027-01-01"), ("Power", 15.0, 48, "2027-01-01"), ("Quiet", 15.0, 13, "2027-01-01")]
+    assert forecasts.update(f, week("2026-12-25", Chips=50, Power=20, Quiet=9), BASE) == forecasts.load(f) and len(forecasts.load(f)) == 3
+    rows = forecasts.load(f)
+    rows[0]["probability"], rows[1]["probability"] = "80", "70"
+    forecasts.save(f, rows)
+    rows = forecasts.update(f, week("2027-01-01", Chips=30, Power=12, Quiet=9), BASE)
+    assert [(r["outcome"], r["probability"]) for r in rows[:3]] == [("yes", "80"), ("no", "70"), ("no", "skipped")]
+    s = forecasts.summary(rows, "2027-01-01")
+    assert s["scored"] == 2 and s["brier"] == pytest.approx((0.04 + 0.49) / 2) and s["base"] == pytest.approx((0.52 ** 2 + 0.48 ** 2) / 2)
+    assert [(b["n"], b["came_true"]) for b in s["buckets"]] == [(1, 0), (1, 1)]
+    assert len(s["need_probability"]) == 3
+
+
+def test_missed_week_is_settled_from_its_own_share():
+    rows = [{**dict.fromkeys(forecasts.FIELDS, ""), "kind": "coverage", "story": "Chips", "threshold": "15", "check_on": "2027-01-01", "probability": "60"}]
+    forecasts.settle(rows, week("2027-01-08", Chips=50))
+    assert rows[0]["outcome"] == "no"      # 10 per 1,000 in the week it asked about, not the 50 a week later
+
+
+def test_events_are_never_settled_automatically():
+    rows = [{**dict.fromkeys(forecasts.FIELDS, ""), "kind": "event", "story": "Chips", "check_on": "2027-01-01", "probability": "60"}]
+    forecasts.settle(rows, week("2027-01-01", Chips=50))
+    assert rows[0]["outcome"] == "" and forecasts.summary(rows, "2027-01-01")["need_outcome"] == rows
+
+
+@pytest.mark.parametrize("column,value", [("probability", "70%"), ("probability", "170"), ("outcome", "maybe")])
+def test_forecast_typos_are_rejected(tmp_path, column, value):
+    f = tmp_path / "f.csv"
+    forecasts.save(f, [{**dict.fromkeys(forecasts.FIELDS, ""), "check_on": "2027-01-01", column: value}])
     with pytest.raises(ValueError):
-        scorecard.load(f)
+        forecasts.load(f)
+
+
+def test_revenue_cases_run_from_identified_sales_to_the_whole_region():
+    c = cases({"middle_share": 0.25, "companies": {"A": {"quarter_revenue": 100, "region_revenue": 10, "identified": 2},
+                                                  "B": {"quarter_revenue": 50, "region_share": 0.2, "identified": 0}}})
+    assert [c["A"][k]["amount"] for k in ("low", "middle", "high")] == [2, 4, 10]
+    assert [c["B"][k]["share"] for k in ("low", "middle", "high")] == pytest.approx([0, 0.05, 0.2])
+
+
+def test_practice_uses_the_same_cases_as_the_backtest():
+    history = json.load(open("history/technology.json"))
+    flagged, other = backtest.persistence(history, 1)
+    cases = questions(history)
+    assert [c["yes"] for c in cases if c["busy"]] == flagged and sorted(c["yes"] for c in cases if not c["busy"]) == sorted(other)
 
 
 def test_backtest_stage_uses_only_the_past():

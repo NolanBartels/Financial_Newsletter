@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Forecast practice</title>
+<meta name="claude:search" content="A forecasting practice game with 20 questions from past weeks of technology news. You see how often a story came up over nine weeks, set a percent chance that it stays busy, and find out at once. It ends with a calibration table and Brier score. White page with a yellow score panel. Also called a calibration trainer or probability quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f1f3f5);--soft:light-dark(#56616c,#a9b4bf);--bar:light-dark(#a7b1bb,#5b6773);--line:light-dark(#d9dee3,#2d353d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:28px 16px 56px}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 10px}h2{font-size:22px;line-height:1.25;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
+.soft{color:var(--soft);font-size:14px}[hidden]{display:none!important}
+#card{border-top:3px solid var(--ink);margin-top:22px;padding-top:16px}
+#chart{position:relative;display:flex;align-items:flex-end;gap:2px;height:210px;margin:20px 0 34px;border-bottom:1px solid var(--soft)}
+#chart div{flex:1;background:var(--bar);border-radius:4px 4px 0 0;position:relative;min-height:1px}#chart .now{background:var(--ink)}
+#chart .next{background:#ffd84a}#chart b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px}
+#chart small{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap}
+#chart hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:2px dashed var(--soft)}
+label{display:block;font-weight:700}output{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+input{width:100%;height:44px;accent-color:var(--ink);margin:0}.ends{display:flex;justify-content:space-between}
+button{font:700 16px Manrope,system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;margin:12px 8px 0 0}
+button.plain{background:none;color:var(--ink)}:focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
+#told{margin-top:14px}#told strong{font-size:20px}
+#score{background:#ffd84a;color:#101418;padding:20px;border-radius:6px;margin:22px 0;display:flex;flex-wrap:wrap;gap:10px 40px}#score b{display:block;font-size:34px;line-height:1.15}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px}th,td{text-align:right;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}main{padding-top:20px}#chart{height:170px}}
+</style></head><body><main>
+<h1>Forecast practice</h1>
+<p>Twenty real weeks from the past year. For each story, say how likely it is to stay busy a week later. You find out right away.</p>
+<section id="card"><p class="soft" id="where"></p><h2 id="ask"></h2><p class="soft">Stories per 1,000 each week. The dashed line is the one to clear.</p><div id="chart" role="img"></div>
+<div id="guess"><label for="chance">Your chance of yes</label><output id="shown" for="chance">50%</output>
+<input id="chance" type="range" min="0" max="100" step="5" value="50"><div class="ends soft"><span>Surely no</span><span>Coin flip</span><span>Surely yes</span></div>
+<button id="lock">Lock it in</button></div>
+<div id="told" hidden aria-live="polite"><p id="result"></p><button id="more">Next story</button></div></section>
+<section id="end" hidden><div id="score"></div><p id="verdict"></p><h2>When you said a number, how often did it happen?</h2>
+<table><thead><tr><th>You said</th><th>Times</th><th>Average said</th><th>Came true</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="soft">With 20 answers, each row holds only a few, so big gaps can still be luck. Rows that stay too high or too low over several rounds are the real signal.</p>
+<button id="again">Play a new 20</button><button id="copy" class="plain">Copy my results</button><p class="soft" id="copied" aria-live="polite"></p></section>
+<p class="soft" style="margin-top:32px">Brier score is the average squared miss. Zero is perfect, and saying 50% every time scores 0.250. A story counts as busy if its share of technology stories is at least 1.5 times its average over the eight weeks before it was picked. This tests judgment about news coverage, not stock prices. News counts: <a href="https://www.gdeltproject.org/" style="color:inherit">The GDELT Project</a>.</p>
+</main><script>{
+const D=/*DATA*/null, N=20, $=i=>document.getElementById(i), KEY='forecast-practice';
+let S;
+const pick=(a,n)=>{a=[...a];const o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return o};
+const fresh=()=>{const ids=D.cases.map((c,i)=>i);return{q:pick([...pick(ids.filter(i=>D.cases[i].busy),13),...pick(ids.filter(i=>!D.cases[i].busy),7)],N),a:[],told:false,v:50}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const when=(s,k=0)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+k).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
+const num=x=>x>=10?x.toFixed(0):x.toFixed(1), brier=f=>S.a.reduce((t,p,i)=>{const c=D.cases[S.q[i]];return t+(f(p,c)/100-c.yes)**2},0)/S.a.length;
+const base=c=>c.busy?D.rates.busy:D.rates.quiet;
+function draw(){
+  const over=S.a.length===N&&!S.told; $('card').hidden=over; $('end').hidden=!over; if(over)return finish();
+  const n=S.told?S.a.length-1:S.a.length, c=D.cases[S.q[n]], all=S.told?[...c.shares,c.next]:c.shares, top=Math.max(...c.shares,c.next*(S.told?1:0),c.bar)*1.14;
+  $('where').textContent=`Story ${n+1} of ${N} · week ending ${when(c.end)}`;
+  $('ask').textContent=`Will “${c.story}” come up in at least ${num2(c.bar)} of every 1,000 technology stories the next week?`;
+  $('chart').innerHTML=all.map((v,i)=>`<div class="${i===8?'now':i===9?'next':''}" style="height:${100*v/top}%">${i>7?`<b>${num(v)}</b><small>${i===8?'Now':'Next'}</small>`:i===0?`<small style="left:0;transform:none">8 weeks before</small>`:''}</div>`).join('')+`<hr style="bottom:${100*c.bar/top}%">`;
+  $('chart').setAttribute('aria-label',`Stories per 1,000 by week: ${all.map(num).join(', ')}. Line to clear: ${num2(c.bar)}.`);
+  $('guess').hidden=S.told; $('told').hidden=!S.told; $('chance').value=S.v; $('shown').textContent=S.v+'%';
+  if(S.told){const p=S.a[n];$('result').innerHTML=`<strong>${c.yes?'Yes':'No'}.</strong> It came up in ${num2(c.next)} of every 1,000. You said ${p}%. Across the year, stories like this ${c.busy?'(just flagged)':'(not flagged)'} cleared the line ${base(c)}% of the time.`;$('more').textContent=n===N-1?'See my score':'Next story'}
+}
+const num2=x=>x.toFixed(1);
+const buckets=()=>[[0,20],[20,40],[40,60],[60,80],[80,101]].map(([lo,hi])=>{const x=S.a.map((p,i)=>[p,D.cases[S.q[i]].yes]).filter(([p])=>p>=lo&&p<hi);return{name:lo+'% to '+(hi>100?'100':hi-5)+'%',n:x.length,said:x.reduce((t,[p])=>t+p,0)/x.length,hit:x.filter(([,y])=>y).length}}).filter(b=>b.n);
+function finish(){
+  const you=brier(p=>p), them=brier((p,c)=>base(c));
+  $('score').innerHTML=`<div><b>${you.toFixed(3)}</b>Your Brier score</div><div><b>${them.toFixed(3)}</b>Always using the past rate</div><div><b>0.250</b>Always saying 50%</div>`;
+  $('verdict').textContent=Math.abs(you-them)<.0005?'You tied with the past rate.':you<them?'Lower is better, so you beat the past rate this round.':'Lower is better, so the past rate beat you this round. Starting from it and adjusting usually helps.';
+  $('rows').innerHTML=buckets().map(b=>`<tr><td>${b.name}</td><td>${b.n}</td><td>${b.said.toFixed(0)}%</td><td>${b.hit} of ${b.n}</td></tr>`).join('');
+}
+$('chance').addEventListener('input',e=>{S.v=+e.target.value;$('shown').textContent=S.v+'%'});
+$('lock').addEventListener('click',()=>{S.a.push(S.v);S.told=true;save();draw();$('more').focus()});
+$('more').addEventListener('click',()=>{S.told=false;S.v=50;save();draw();if(S.a.length<N)$('chance').focus()});
+$('again').addEventListener('click',()=>{S=fresh();$('copied').textContent='';save();draw();scrollTo(0,0)});
+$('copy').addEventListener('click',async()=>{const t=`Forecast practice, 20 past weeks\nMy Brier score: ${brier(p=>p).toFixed(3)}; past rate: ${brier((p,c)=>base(c)).toFixed(3)}\n`+buckets().map(b=>`Said ${b.name}: ${b.hit} of ${b.n} came true`).join('\n');try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied.'}catch{$('copied').textContent=t}});
+const good=s=>s&&Array.isArray(s.q)&&s.q.length===N&&s.q.every(i=>D.cases[i])&&Array.isArray(s.a);
+const start=d=>{let s=d;if(!good(s))try{s=JSON.parse(localStorage.getItem(KEY))}catch{}S=good(s)?s:fresh();draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

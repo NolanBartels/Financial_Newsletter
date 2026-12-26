@@ -26,14 +26,23 @@ The first run downloads nine weeks of news and the FinBERT model. Finished days 
 7. **Compare.** Tone against each stock's return and the sector fund's (XLK), read together only when the tone change is larger than chance would usually produce. Revenue, gross margin and free cash flow come from SEC filings.
 8. **Pick.** The three stories most worth investigating, by size, growth and portfolio weight, each with a next question.
 
-## Keep score
+## Forecast and keep score
 
-Each run adds the three flagged stories to `scorecard.csv` with a check date four weeks out.
+Each run adds three questions to `forecasts.csv`, such as "Will 'Export controls' come up in at least 31.2 of every 1,000 sector stories next week?" The bar is 1.5 times the story's old average. Each comes with the past rate, which is how often similar cases came true in the last year.
 
-1. Write what you expect in `call`, before you know the answer.
-2. After `check_on`, set `result` to `right`, `wrong` or `too early`, and explain it in `what_happened`.
+1. Before the check date, write your chance of yes in `probability`, from 0 to 100. Add your reason in `why`.
+2. The next weekly run settles the coverage questions from the news counts. A question left blank is marked `skipped` and never counts.
+3. Add your own questions with `kind` set to `event`, such as a law or an earnings result. Word them so anyone could check the answer, and set `outcome` to `yes` or `no` on the date.
 
-The digest shows open calls, calls due for scoring and the running score. Stories without a call are never counted.
+The digest shows your track record: how often things happened when you said about 70%, and your Brier score (the average squared miss, where lower is better) against always using the past rate. Wait for 20 to 30 forecasts before reading much into it. Three a week gets there in about two months.
+
+`python -m tracker.practice --out practice.html` builds a practice page with 20 random past weeks, scored at once. Practice results stay out of `forecasts.csv`.
+
+These questions are about news coverage. A good record on them does not show skill at picking stocks.
+
+## Revenue at risk
+
+`config/scenarios.json` holds low, middle and high cases for a story, and the digest shows them when that story is flagged. Low is sales already identified as affected, high is all revenue from the region, and middle adds `middle_share` of the difference. The 25% middle share is a placeholder. The China figures come from articles quoting the filings, so confirm them before publishing.
 
 ## Does it work?
 

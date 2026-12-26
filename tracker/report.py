@@ -1,8 +1,10 @@
 """Write the weekly digest as one self-contained HTML page."""
 import datetime as dt
 from html import escape
+from urllib.parse import urlparse
 
 from .market import tone_versus_price
+from .scenario import cases
 
 CSS = """
 :root{color-scheme:light}
@@ -84,17 +86,49 @@ def pick_block(item, config, result, number, sample):
     return f"<div class='pick'><h3>{number}. <mark>{e(item['name'])}</mark> <span class='tag'>{item['stage']}</span></h3><p>{why}</p><p><strong>Check next:</strong> {e(ask)}</p>{link}</div>"
 
 
-def scorecard_block(card):
-    e, score = escape, card["score"]
-    done = sum(score.values())
-    out = ["<h2>Scorecard</h2>", f"<p>{score['right']} right, {score['wrong']} wrong, {score['too early']} too early.</p>" if done else "<p>No calls have been scored yet.</p>"]
-    for title, rows in (("Due for scoring", card["due"]), ("Still open", card["open"])):
-        if rows:
-            out.append(f"<h3>{title}</h3><ul>" + "".join(f"<li><strong>{e(r['story'])}</strong> ({day(r['week_ending'])}): {e(r['call'])} <small>Check on {day(r['check_on'])}.</small></li>" for r in rows) + "</ul>")
+def scenario_block(name, scenario):
+    e = escape
+    out = [f"<h2>Revenue at risk: {e(name)}</h2>", f"<p>One quarter's revenue from {e(scenario['region'])}, under three assumptions.</p>",
+           "<div class='scroll'><table><tr><th>Holding</th><th class='n'>Low</th><th class='n'>Middle</th><th class='n'>High</th></tr>"]
+    for t, c in cases(scenario).items():
+        out.append(f"<tr><td>{e(t)}</td>" + "".join(f"<td class='n'>${c[k]['amount']:.1f}B ({c[k]['share']:.1%})</td>" for k in ("low", "middle", "high")) + "</tr>")
+    out.append(f"</table></div><p><strong>Low:</strong> only sales already identified as affected. <strong>Middle:</strong> those plus {scenario['middle_share']:.0%} of the rest. "
+               f"<strong>High:</strong> all of it. {e(scenario['about_middle'])}</p><ul>")
+    for t, c in scenario["companies"].items():
+        refs = ", ".join(f'<a href="{e(u, quote=True)}">{e(urlparse(u).netloc.removeprefix("www."))}</a>' for u in c["sources"])
+        out.append(f"<li><strong>{e(t)}</strong>, {e(c['quarter'][0].lower() + c['quarter'][1:])}: {e(c['basis'])} <small>China figure from {refs}.</small></li>")
+    out.append(f"</ul><p class='note'>China figures are from articles quoting the filings, checked {day(scenario['checked'])}. Confirm them in the filings before publishing. "
+               "The three companies count China differently, so the percentages are not like for like.</p>")
     return "".join(out)
 
 
-def render(result, weights, filings, model, config, market=None, fundamentals=None, sample=True, card=None):
+def forecast_block(card):
+    e = escape
+    out = ["<h2>Forecasts</h2>"]
+    if card["scored"]:
+        out.append(f"<p>{card['scored']} scored so far. Average miss (Brier score): {card['brier']:.3f}. Zero is perfect, and always saying 50% scores 0.250.</p>")
+        if card["compared"]:
+            out.append(f"<p>On the {card['compared']} with a past rate to compare: you {card['yours']:.3f}, always using the past rate {card['base']:.3f}. Lower is better.</p>")
+        out.append("<div class='scroll'><table><tr><th>When you said</th><th class='n'>Forecasts</th><th class='n'>Average said</th><th class='n'>Came true</th></tr>")
+        for b in card["buckets"]:
+            out.append(f"<tr><td>{b['from']}% to {b['to']}%</td><td class='n'>{b['n']}</td><td class='n'>{b['said']:.0f}%</td><td class='n'>{b['came_true']} of {b['n']} ({b['came_true'] / b['n']:.0%})</td></tr>")
+        out.append("</table></div>")
+        if card["scored"] < 20:
+            out.append("<p class='note'>Fewer than 20 forecasts, so this could still be luck.</p>")
+    else:
+        out.append("<p>No forecasts have been scored yet.</p>")
+    for title, rows in (("Needs your probability", card["need_probability"]), ("Waiting for the date", card["open"]), ("Needs an outcome", card["need_outcome"])):
+        if rows:
+            items = []
+            for r in rows:
+                said = f" You said {float(r['probability']):g}%." if r["probability"] else ""
+                past = f" In the past year, similar cases came true {r['base_rate']}% of the time." if r["base_rate"] else ""
+                items.append(f"<li>{e(r['question'])}{said} <small>Check on {day(r['check_on'])}.{past}</small></li>")
+            out.append(f"<h3>{title}</h3><ul>{''.join(items)}</ul>")
+    return "".join(out)
+
+
+def render(result, weights, filings, model, config, market=None, fundamentals=None, sample=True, card=None, scenarios=None):
     e = escape
     by_name = {x["name"]: x for x in result["terms"] + result["new_phrases"]}
     out = [f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -136,6 +170,8 @@ def render(result, weights, filings, model, config, market=None, fundamentals=No
     out.append("<p class='note'>Links come from a hand-set map in the config. They are not a measure of revenue at risk."
                + (" The portfolio weights are made up for illustration." if sample else "") + "</p>")
 
+    out += [scenario_block(n, scenarios[n]) for n in picks if n in (scenarios or {})]
+
     out.append("<h2>Tone and stock price</h2>")
     held = sorted(result["companies"], key=lambda c: -weights.get(c["name"], 0))
     prices = market["holdings"] if market else {}
@@ -176,7 +212,7 @@ def render(result, weights, filings, model, config, market=None, fundamentals=No
         out.append("<p>None of the holdings filed an 8-K, 10-Q or 10-K this week.</p>")
 
     if card:
-        out.append(scorecard_block(card))
+        out.append(forecast_block(card))
 
     quiet = [t["name"] for t in result["terms"] if t not in moved]
     out.append(f"<h2>How to read this</h2><p>Each term's share of sector stories is compared with its average over the previous eight weeks, so a quiet week does not look like a fall. "

@@ -1,0 +1,34 @@
+{
+ "Export controls": {
+  "region": "China, including Hong Kong",
+  "checked": "2026-12-26",
+  "middle_share": 0.25,
+  "about_middle": "The 25% is a placeholder, not an estimate from any source. Replace it with your own.",
+  "companies": {
+   "NVDA": {
+    "quarter": "Quarter ended October 25, 2026",
+    "quarter_revenue": 115.844,
+    "region_revenue": 11.05,
+    "identified": 2.4,
+    "basis": "Counted by customer headquarters. The low case is data center Hopper chips, which NVIDIA said in November 2026 it had stopped shipping to China. Its next-quarter guidance already assumes no China data center compute sales.",
+    "sources": ["https://edgarstack.com/research/nvda-10q-q3-fy2027", "https://finance.biggo.com/news/9d4b1075-6c6b-4a9f-9f5b-b7ee5ff611fb"]
+   },
+   "AMD": {
+    "quarter": "Quarter ended September 26, 2026, using the 2025 China share",
+    "quarter_revenue": 13.377,
+    "region_share": 0.224,
+    "identified": 0,
+    "basis": "Counted by billing location, so it includes PC and console chips assembled in China for buyers elsewhere. AMD's finance chief said China sales of advanced data center GPUs were not material in the last two quarters.",
+    "sources": ["https://financefeeds.com/amd-stock-house-s6088-china-chip-vote/", "https://chipdispatch.com/articles/amd-s-730-billion-case-meets-a-wall-of-export-headlines"]
+   },
+   "AVGO": {
+    "quarter": "Quarter ended November 1, 2026, using the fiscal 2026 China share",
+    "quarter_revenue": 35.442,
+    "region_share": 0.14,
+    "identified": 0,
+    "basis": "Counted by delivery location, across all products, not only AI chips.",
+    "sources": ["https://www.benzinga.com/trading-ideas/movers/26/12/64371236/broadcom-stock-falls-about-4-after-331-0-house-vote-on-china-chip-curbs-whats-going-on", "https://kalkine.com/news/technology/broadcom-nasdaqavgo-stock-falls-4-today-as-chip-export-control-bill-heads-to-trump"]
+   }
+  }
+ }
+}

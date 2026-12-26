@@ -7,10 +7,11 @@ import os
 from pathlib import Path
 
 from .analyze import BASELINE_WEEKS, analyze
+from .backtest import mean, persistence
 from .collect import collect_filings, collect_news
+from .forecasts import summary, update
 from .market import fetch_fundamentals, fetch_prices, returns
 from .report import render
-from .scorecard import add_week, summary
 from .sentiment import FINBERT, cached, get_scorer
 
 
@@ -23,7 +24,8 @@ def main():
     p.add_argument("--model", default=FINBERT, help='a Hugging Face sentiment model, or "lexicon"')
     p.add_argument("--data", default="data")
     p.add_argument("--out", default="digests")
-    p.add_argument("--scorecard", default="scorecard.csv")
+    p.add_argument("--forecasts", default="forecasts.csv")
+    p.add_argument("--scenarios", default="config/scenarios.json")
     p.add_argument("--private", default="private", help="folder for the copy with stock prices, which must not be shared")
     a = p.parse_args()
 
@@ -48,15 +50,17 @@ def main():
         print("TIINGO_API_KEY is not set, so stock prices are skipped")
 
     result = analyze(config, days, scorer, weights)
-    card = summary(add_week(a.scorecard, result, config), str(a.end))
-    write_digests(a, result, weights, filings, config, market, financials, card)
+    history = json.loads((Path("history") / f"{config['sector'].lower()}.json").read_text())
+    flagged, other = persistence(history, 1)
+    card = summary(update(a.forecasts, result, {True: mean(flagged), False: mean(other)}), str(a.end))
+    write_digests(a, result, weights, filings, config, market, financials, card, json.loads(Path(a.scenarios).read_text()))
 
 
-def write_digests(a, result, weights, filings, config, market, financials, card=None):
+def write_digests(a, result, weights, filings, config, market, financials, card=None, scenarios=None):
     """The shareable digest never holds prices: Tiingo's free plan does not allow sharing or storing them."""
     Path(a.out).mkdir(exist_ok=True)
     stem = Path(a.out) / f"{a.end}-{config['sector'].lower()}"
-    page = lambda prices: render(result, weights, filings, a.model, config, prices, financials, "sample" in Path(a.portfolio).name, card)
+    page = lambda prices: render(result, weights, filings, a.model, config, prices, financials, "sample" in Path(a.portfolio).name, card, scenarios)
     stem.with_suffix(".html").write_text(page(None))
     stem.with_suffix(".json").write_text(json.dumps({**result, "filings": filings, "fundamentals": financials, "model": a.model}, indent=1))
     print(f"wrote {stem}.html and {stem}.json")
