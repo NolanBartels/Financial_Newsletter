@@ -1,0 +1,52 @@
+{
+  "sector": "Technology",
+  "companies": {
+    "NVDA": {"name": "NVIDIA", "cik": "0001045810", "aliases": ["nvidia"]},
+    "MSFT": {"name": "Microsoft", "cik": "0000789019", "aliases": ["microsoft"]},
+    "AMD": {"name": "AMD", "cik": "0000002488", "aliases": ["amd", "advanced micro devices"]},
+    "AMZN": {"name": "Amazon", "cik": "0001018724", "aliases": ["amazon", "aws"]},
+    "GOOGL": {"name": "Alphabet", "cik": "0001652044", "aliases": ["alphabet inc", "google"]},
+    "AVGO": {"name": "Broadcom", "cik": "0001730168", "aliases": ["broadcom"]}
+  },
+  "sector_words": ["semiconductor", "semiconductors", "chipmaker", "chipmakers", "ai chip", "ai chips", "data center", "data centers", "data centre", "data centres", "hyperscaler", "hyperscalers", "cloud computing", "artificial intelligence stocks", "ai stocks", "tech stocks"],
+  "exclude_patterns": [
+    "\\bamazon (rainforest|river|basin|jungle|forest|region|rain forest|delta|tribe|tribes)\\b",
+    "\\bdeforestation\\b",
+    "\\b(best|early|top|today's|holiday|black friday|cyber monday|prime day|boxing day|christmas) [a-z' ]{0,30}deals?\\b",
+    "\\b\\d+% off\\b", "\\b(gift guide|gift ideas|stocking stuffers?|gift cards?|promo codes?|coupons?|on sale|lowest price|shoppers|discounted)\\b",
+    "\\b(prime video|box office|season \\d+|xbox|playstation|nintendo|premier league|nfl|nba)\\b",
+    "\\bgoogle (doodle|maps|play store|pixel)\\b"
+  ],
+  "terms": {
+    "AI infrastructure": {"match": ["ai infrastructure"], "exposure": {"NVDA": "direct", "AMD": "direct", "AVGO": "direct", "MSFT": "indirect", "AMZN": "indirect", "GOOGL": "indirect"}},
+    "AI bubble": {"match": ["ai bubble", "bubble in ai", "dot-com bubble", "dotcom bubble"], "exposure": {"NVDA": "negative", "AMD": "negative", "AVGO": "negative", "MSFT": "negative", "AMZN": "negative", "GOOGL": "negative"}},
+    "AI spending": {"match": ["ai spending", "ai investment", "ai investments", "spending on ai"], "exposure": {"NVDA": "direct", "AMD": "direct", "AVGO": "direct", "MSFT": "negative", "AMZN": "negative", "GOOGL": "negative"}},
+    "Capital expenditure": {"match": ["capital expenditure", "capital expenditures", "capex", "capital spending"], "exposure": {"NVDA": "indirect", "AMD": "indirect", "AVGO": "indirect", "MSFT": "negative", "AMZN": "negative", "GOOGL": "negative"}},
+    "Data center demand": {"match": ["data center demand", "data centre demand", "demand for data centers", "data center growth", "data center boom", "data centre boom"], "exposure": {"NVDA": "direct", "AMD": "direct", "AVGO": "direct", "MSFT": "direct", "AMZN": "direct", "GOOGL": "direct"}},
+    "Data center power": {"match": ["data center power", "power demand", "electricity demand", "power grid", "nuclear power", "energy costs", "electricity bills", "electricity prices"], "exposure": {"MSFT": "negative", "AMZN": "negative", "GOOGL": "negative", "NVDA": "indirect", "AMD": "indirect"}},
+    "Data center opposition": {"match": ["data center moratorium", "data center ban", "oppose data center", "data center opposition", "against data center", "against data centers", "data center protest", "data center backlash"], "exposure": {"MSFT": "negative", "AMZN": "negative", "GOOGL": "negative", "NVDA": "indirect"}},
+    "Export controls": {"match": ["export control", "export controls", "export ban", "export curbs", "export restrictions", "export license", "export licenses", "chip exports", "export bill", "chip bill", "chip curbs", "chip restrictions", "access to ai chips", "ai chip access"], "exposure": {"NVDA": "negative", "AMD": "negative", "AVGO": "negative"}},
+    "Tariffs": {"match": ["tariff", "tariffs"], "exposure": {"NVDA": "negative", "AMD": "negative", "AVGO": "negative", "AMZN": "negative"}},
+    "Custom chips": {"match": ["custom chip", "custom chips", "custom ai chip", "custom ai chips", "custom silicon", "asic", "asics", "tpu", "tpus", "trainium"], "exposure": {"AVGO": "direct", "GOOGL": "direct", "AMZN": "direct", "NVDA": "negative", "AMD": "negative"}},
+    "GPUs": {"match": ["gpu", "gpus", "graphics processing units"], "exposure": {"NVDA": "direct", "AMD": "direct"}},
+    "Memory chips": {"match": ["memory chip", "memory chips", "memory prices", "dram", "high-bandwidth memory", "hbm"], "exposure": {"NVDA": "negative", "AMD": "negative", "AVGO": "indirect"}},
+    "Chip shortage": {"match": ["chip shortage", "memory shortage", "supply shortage", "supply constraints", "supply crunch"], "exposure": {"NVDA": "negative", "AMD": "negative", "AVGO": "negative"}},
+    "Antitrust": {"match": ["antitrust", "anti-trust", "monopoly", "competition watchdog"], "exposure": {"GOOGL": "negative", "MSFT": "negative", "AMZN": "negative", "NVDA": "negative"}},
+    "AI regulation": {"match": ["ai regulation", "ai act", "ai law", "ai laws", "regulate ai", "ai safety"], "exposure": {"MSFT": "negative", "GOOGL": "negative", "AMZN": "negative"}},
+    "Copyright lawsuits": {"match": ["copyright infringement", "copyright lawsuit", "copyright"], "exposure": {"GOOGL": "negative", "MSFT": "negative", "AMZN": "negative"}},
+    "Cloud growth": {"match": ["cloud growth", "cloud revenue", "cloud business", "cloud demand", "azure", "google cloud", "amazon web services"], "exposure": {"MSFT": "direct", "AMZN": "direct", "GOOGL": "direct"}},
+    "AI agents": {"match": ["ai agent", "ai agents", "agentic ai", "agentic"], "exposure": {"MSFT": "direct", "GOOGL": "direct", "AMZN": "direct", "NVDA": "indirect"}},
+    "Layoffs": {"match": ["layoff", "layoffs", "job cuts", "laid off", "cutting jobs"], "exposure": {"MSFT": "direct", "AMZN": "direct", "GOOGL": "direct"}},
+    "Cyberattacks": {"match": ["cyberattack", "cyberattacks", "data breach", "ransomware", "zero-day", "vulnerability", "vulnerabilities"], "exposure": {"MSFT": "negative", "GOOGL": "negative", "AMZN": "negative"}},
+    "Outages": {"match": ["outage", "outages"], "exposure": {"AMZN": "negative", "MSFT": "negative", "GOOGL": "negative"}},
+    "Quantum computing": {"match": ["quantum computing", "quantum computer", "quantum computers", "quantum chip"], "exposure": {"GOOGL": "direct", "MSFT": "direct", "NVDA": "indirect", "AMZN": "direct"}},
+    "Robotics": {"match": ["robotics", "humanoid", "humanoids", "physical ai"], "exposure": {"NVDA": "direct", "AMZN": "direct", "GOOGL": "direct"}},
+    "Robotaxis": {"match": ["robotaxi", "robotaxis", "waymo", "zoox"], "exposure": {"GOOGL": "direct", "AMZN": "direct", "NVDA": "indirect"}},
+    "Stock buybacks": {"match": ["buyback", "buybacks", "share repurchase", "stock repurchase"], "exposure": {"NVDA": "direct", "MSFT": "direct", "GOOGL": "direct", "AVGO": "direct"}},
+    "Debt financing": {"match": ["bond sale", "bond sales", "debt financing", "private credit", "bond offering", "raise debt"], "exposure": {"AMZN": "negative", "GOOGL": "negative", "MSFT": "negative", "NVDA": "indirect", "AVGO": "indirect"}},
+    "Analyst upgrades": {"match": ["raises price target", "price target raised", "raised price target", "raised its price target", "boosts price target", "upgraded to", "upgrades to", "upgrades nvidia", "upgrades microsoft", "upgrades amd", "upgrades amazon", "upgrades alphabet", "upgrades broadcom", "analyst upgrade"], "exposure": {}},
+    "Analyst downgrades": {"match": ["cuts price target", "price target cut", "lowers price target", "lowered its price target", "downgraded", "downgrades"], "exposure": {}},
+    "Interest rates": {"match": ["rate cut", "rate cuts", "rate hike", "rate hikes", "interest rates"], "exposure": {"NVDA": "indirect", "MSFT": "indirect", "AMD": "indirect", "AMZN": "indirect", "GOOGL": "indirect", "AVGO": "indirect"}},
+    "Valuation": {"match": ["overvalued", "undervalued", "stretched valuation", "lofty valuation", "stretched valuations", "lofty valuations"], "exposure": {}}
+  }
+}

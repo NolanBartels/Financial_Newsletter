@@ -1,0 +1,48 @@
+"""python -m tracker --end 2026-12-25"""
+import argparse
+import csv
+import datetime as dt
+import json
+import os
+from pathlib import Path
+
+from .analyze import BASELINE_WEEKS, analyze
+from .collect import collect_filings, collect_news
+from .report import render
+from .sentiment import FINBERT, cached, get_scorer
+
+
+def main():
+    p = argparse.ArgumentParser(prog="python -m tracker", description="Build a weekly sentiment digest.")
+    p.add_argument("--end", type=dt.date.fromisoformat, default=dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(1),
+                   help="last day of the week, YYYY-MM-DD (default: yesterday, UTC)")
+    p.add_argument("--config", default="config/technology.json")
+    p.add_argument("--portfolio", default="config/sample_portfolio.csv")
+    p.add_argument("--model", default=FINBERT, help='a Hugging Face sentiment model, or "lexicon"')
+    p.add_argument("--data", default="data")
+    p.add_argument("--out", default="digests")
+    a = p.parse_args()
+
+    if a.end >= dt.datetime.now(dt.timezone.utc).date():
+        p.error("--end must be a finished day (UTC)")
+    config = json.loads(Path(a.config).read_text())
+    with open(a.portfolio) as f:
+        weights = {r["ticker"]: float(r["weight_pct"]) for r in csv.DictReader(f)}
+    scorer = cached(get_scorer(a.model), Path(a.data) / f"scores-{a.model.replace('/', '-')}.json")   # fail early if the model is unavailable
+    days = collect_news(config, a.end - dt.timedelta(7 * (BASELINE_WEEKS + 1) - 1), a.end, a.data)
+
+    agent = os.environ.get("SEC_USER_AGENT")
+    filings = collect_filings(config, a.end - dt.timedelta(6), a.end, agent) if agent else None
+    if not agent:
+        print("SEC_USER_AGENT is not set, so filings are skipped")
+
+    result = analyze(config, days, scorer)
+    Path(a.out).mkdir(exist_ok=True)
+    stem = Path(a.out) / f"{a.end}-{config['sector'].lower()}"
+    stem.with_suffix(".html").write_text(render(result, weights, filings, a.model, "sample" in Path(a.portfolio).name))
+    stem.with_suffix(".json").write_text(json.dumps({**result, "filings": filings, "model": a.model}, indent=1))
+    print(f"wrote {stem}.html and {stem}.json")
+
+
+if __name__ == "__main__":
+    main()
