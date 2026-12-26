@@ -45,7 +45,7 @@ FinBERT often reads neutral news as positive or negative (27 of 53 neutral sente
 
 ## Licences
 
-FinBERT (`ProsusAI/finbert`) is CC BY-NC-SA 4.0, which does not allow commercial use. Check this before using it in anything that earns money. GDELT allows any use with a citation and link. Tiingo's free plan is for personal use, so read its terms before publishing its prices.
+FinBERT (`ProsusAI/finbert`) is CC BY-NC-SA 4.0, which does not allow commercial use. Check this before using it in anything that earns money. GDELT allows any use with a citation and link. Tiingo's free plan does not allow sharing, publishing or keeping its data. The tracker leaves prices out of `digests/` and writes them only to `private/latest-with-prices.html`, which git ignores and each run overwrites.
 
 ## Tests
 

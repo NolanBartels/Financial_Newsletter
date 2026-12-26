@@ -184,3 +184,16 @@ def test_page_with_prices_and_financials():
     market = {"benchmark": "XLK", "holdings": {"NVDA": {"1w": one, "4w": one, "12w": {"return": None, "vs_sector": None}}}}
     page = render(r, {"NVDA": 25.0}, None, "lexicon", CONFIG, market, None)
     assert "vs XLK" in page and "-2.0%" in page and "Check next:" in page
+
+
+def test_prices_never_reach_the_shareable_digest(tmp_path):
+    from argparse import Namespace
+    from tracker.__main__ import write_digests
+    r = an.analyze(CONFIG, make_days(), lexicon, {"NVDA": 25.0})
+    one = {"return": 12.3, "vs_sector": 45.6}
+    market = {"benchmark": "XLK", "holdings": {"NVDA": {"1w": one, "4w": one, "12w": one}}}
+    a = Namespace(out=tmp_path / "out", private=tmp_path / "private", end="2026-12-25", model="lexicon", portfolio="sample.csv")
+    write_digests(a, r, {"NVDA": 25.0}, [], CONFIG, market, None)
+    public = "".join(f.read_text() for f in (tmp_path / "out").iterdir())
+    assert "12.3" not in public and "45.6" not in public and "XLK" not in public
+    assert "+45.6%" in (tmp_path / "private" / "latest-with-prices.html").read_text()

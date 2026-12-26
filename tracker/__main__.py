@@ -22,6 +22,7 @@ def main():
     p.add_argument("--model", default=FINBERT, help='a Hugging Face sentiment model, or "lexicon"')
     p.add_argument("--data", default="data")
     p.add_argument("--out", default="digests")
+    p.add_argument("--private", default="private", help="folder for the copy with stock prices, which must not be shared")
     a = p.parse_args()
 
     if a.end >= dt.datetime.now(dt.timezone.utc).date():
@@ -45,11 +46,22 @@ def main():
         print("TIINGO_API_KEY is not set, so stock prices are skipped")
 
     result = analyze(config, days, scorer, weights)
+    write_digests(a, result, weights, filings, config, market, financials)
+
+
+def write_digests(a, result, weights, filings, config, market, financials):
+    """The shareable digest never holds prices: Tiingo's free plan does not allow sharing or storing them."""
     Path(a.out).mkdir(exist_ok=True)
     stem = Path(a.out) / f"{a.end}-{config['sector'].lower()}"
-    stem.with_suffix(".html").write_text(render(result, weights, filings, a.model, config, market, financials, "sample" in Path(a.portfolio).name))
-    stem.with_suffix(".json").write_text(json.dumps({**result, "filings": filings, "fundamentals": financials, "prices": market, "model": a.model}, indent=1))
+    page = lambda prices: render(result, weights, filings, a.model, config, prices, financials, "sample" in Path(a.portfolio).name)
+    stem.with_suffix(".html").write_text(page(None))
+    stem.with_suffix(".json").write_text(json.dumps({**result, "filings": filings, "fundamentals": financials, "model": a.model}, indent=1))
     print(f"wrote {stem}.html and {stem}.json")
+    if market:
+        private = Path(a.private)
+        private.mkdir(exist_ok=True)
+        (private / "latest-with-prices.html").write_text(page(market))   # overwritten every run
+        print(f"wrote {private}/latest-with-prices.html, for your own use only")
 
 
 if __name__ == "__main__":

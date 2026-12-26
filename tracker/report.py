@@ -143,9 +143,9 @@ def render(result, weights, filings, model, config, market=None, fundamentals=No
     if readings:
         out.append(f"<ul>{''.join(readings)}</ul>")
     elif not any(c["tone"]["shifted"] for c in held):
-        out.append("<p>No holding's tone changed by more than chance would usually produce, so there is no gap between tone and price to read into.</p>")
+        out.append("<p>No holding's tone changed by more than chance would usually produce.</p>")
     if not market:
-        out.append("<p class='note'>Stock prices were not collected for this run.</p>")
+        out.append("<p class='note'>Stock prices are left out of this copy.</p>")
 
     out.append("<h2>The business behind the story</h2>")
     if fundamentals:
@@ -169,6 +169,6 @@ def render(result, weights, filings, model, config, market=None, fundamentals=No
     out.append(f"<h2>How to read this</h2><p>Each term's share of sector stories is compared with its average over the previous eight weeks, so a quiet week does not look like a fall. "
                f"Tone runs from -1 to +1 and is colored only when the change is larger than chance would usually produce.</p>"
                f"<p>Copies of the same headline count once. The text is headlines and summaries, not full articles. Sentiment model: {e(model)}. News: <a href='https://www.gdeltproject.org/'>The GDELT Project</a>."
-               + (" Prices: Tiingo." if market else "") + "</p>"
+               + (" Prices: Tiingo, for personal use only. Do not share this copy." if market else "") + "</p>"
                f"<p class='note'>No notable shift: {e(', '.join(quiet))}.</p></main></body></html>")
     return "\n".join(out)
