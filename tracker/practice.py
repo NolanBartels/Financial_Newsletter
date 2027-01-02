@@ -7,9 +7,10 @@ import json
 from pathlib import Path
 
 from .analyze import BASELINE_WEEKS, MIN_GROWTH
-from .backtest import mean, persistence, stages
+from .backtest import mean, stages
 
 ACTIVE = ("new", "accelerating")
+BANDS = (2 / 3, 1, 4 / 3, 2)   # where this week stands against the line to clear
 
 
 def questions(history):
@@ -33,14 +34,31 @@ def questions(history):
     return out
 
 
+def band(ratio):
+    return sum(ratio >= b for b in BANDS)
+
+
+def past_rates(cases):
+    """Percent of past cases that cleared the line a week later, by how far above or below it they stood.
+
+    Standing says more than the new or accelerating label: just above the line, flagged and
+    unflagged stories stayed above it about equally often.
+    """
+    groups = [[] for _ in range(len(BANDS) + 1)]
+    for c in cases:
+        groups[band(c["shares"][-1] / c["bar"])].append(c["yes"])
+    return [round(100 * mean(g)) for g in groups]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--history", default="history/technology.json")
     p.add_argument("--out", default="practice.html")
     a = p.parse_args()
     history = json.loads(Path(a.history).read_text())
-    flagged, other = persistence(history, 1)
-    data = {"rates": {"busy": round(100 * mean(flagged)), "quiet": round(100 * mean(other))}, "cases": questions(history)}
+    cases = questions(history)
+    rates = past_rates(cases)
+    data = {"cases": [{**c, "rate": rates[band(c["shares"][-1] / c["bar"])]} for c in cases]}
     page = Path(__file__).with_name("practice.html").read_text()
     Path(a.out).write_text(page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")))
     print(f"wrote {a.out} with {len(data['cases'])} past cases")

@@ -7,10 +7,10 @@ import os
 from pathlib import Path
 
 from .analyze import BASELINE_WEEKS, analyze
-from .backtest import mean, persistence
 from .collect import collect_filings, collect_news
 from .forecasts import summary, update
 from .market import fetch_fundamentals, fetch_prices, returns
+from .practice import past_rates, questions
 from .report import render
 from .sentiment import FINBERT, cached, get_scorer
 
@@ -51,8 +51,7 @@ def main():
 
     result = analyze(config, days, scorer, weights)
     history = json.loads((Path("history") / f"{config['sector'].lower()}.json").read_text())
-    flagged, other = persistence(history, 1)
-    card = summary(update(a.forecasts, result, {True: mean(flagged), False: mean(other)}), str(a.end))
+    card = summary(update(a.forecasts, result, past_rates(questions(history))), str(a.end))
     write_digests(a, result, weights, filings, config, market, financials, card, json.loads(Path(a.scenarios).read_text()))
 
 

@@ -46,7 +46,7 @@ const fresh=()=>{const ids=D.cases.map((c,i)=>i);return{q:pick([...pick(ids.filt
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const when=(s,k=0)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+k).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
 const num=x=>x>=10?x.toFixed(0):x.toFixed(1), brier=f=>S.a.reduce((t,p,i)=>{const c=D.cases[S.q[i]];return t+(f(p,c)/100-c.yes)**2},0)/S.a.length;
-const base=c=>c.busy?D.rates.busy:D.rates.quiet;
+const base=c=>c.rate;
 function draw(){
   const over=S.a.length===N&&!S.told; $('card').hidden=over; $('end').hidden=!over; if(over)return finish();
   const n=S.told?S.a.length-1:S.a.length, c=D.cases[S.q[n]], all=S.told?[...c.shares,c.next]:c.shares, top=Math.max(...c.shares,c.next*(S.told?1:0),c.bar)*1.14;
@@ -55,7 +55,7 @@ function draw(){
   $('chart').innerHTML=all.map((v,i)=>`<div class="${i===8?'now':i===9?'next':''}" style="height:${100*v/top}%">${i>7?`<b>${num(v)}</b><small>${i===8?'Now':'Next'}</small>`:i===0?`<small style="left:0;transform:none">8 weeks before</small>`:''}</div>`).join('')+`<hr style="bottom:${100*c.bar/top}%">`;
   $('chart').setAttribute('aria-label',`Stories per 1,000 by week: ${all.map(num).join(', ')}. Line to clear: ${num2(c.bar)}.`);
   $('guess').hidden=S.told; $('told').hidden=!S.told; $('chance').value=S.v; $('shown').textContent=S.v+'%';
-  if(S.told){const p=S.a[n];$('result').innerHTML=`<strong>${c.yes?'Yes':'No'}.</strong> It came up in ${num2(c.next)} of every 1,000. You said ${p}%. Across the year, stories like this ${c.busy?'(just flagged)':'(not flagged)'} cleared the line ${base(c)}% of the time.`;$('more').textContent=n===N-1?'See my score':'Next story'}
+  if(S.told){const p=S.a[n];$('result').innerHTML=`<strong>${c.yes?'Yes':'No'}.</strong> It came up in ${num2(c.next)} of every 1,000. You said ${p}%. Across the year, stories about this far above or below the line cleared it ${base(c)}% of the time.`;$('more').textContent=n===N-1?'See my score':'Next story'}
 }
 const num2=x=>x.toFixed(1);
 const buckets=()=>[[0,20],[20,40],[40,60],[60,80],[80,101]].map(([lo,hi])=>{const x=S.a.map((p,i)=>[p,D.cases[S.q[i]].yes]).filter(([p])=>p>=lo&&p<hi);return{name:lo+'% to '+(hi>100?'100':hi-5)+'%',n:x.length,said:x.reduce((t,[p])=>t+p,0)/x.length,hit:x.filter(([,y])=>y).length}}).filter(b=>b.n);

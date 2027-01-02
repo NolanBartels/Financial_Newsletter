@@ -28,7 +28,7 @@ The first run downloads nine weeks of news and the FinBERT model. Finished days 
 
 ## Forecast and keep score
 
-Each run adds three questions to `forecasts.csv`, such as "Will 'Export controls' come up in at least 31.2 of every 1,000 sector stories next week?" The bar is 1.5 times the story's old average. Each comes with the past rate, which is how often similar cases came true in the last year.
+Each run adds three questions to `forecasts.csv`, such as "Will 'Export controls' come up in at least 31.2 of every 1,000 sector stories next week?" The bar is 1.5 times the story's old average. Each comes with the past rate, which is how often stories standing about as far above or below the line cleared it a week later, over the last year.
 
 1. Before the check date, write your chance of yes in `probability`, from 0 to 100. Add your reason in `why`.
 2. The next weekly run settles the coverage questions from the news counts. A question left blank is marked `skipped` and never counts.

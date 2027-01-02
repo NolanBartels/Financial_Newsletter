@@ -9,7 +9,7 @@ from tracker import backtest, forecasts
 from tracker.collect import Matcher, parse_file, parse_filings, words_regex
 from tracker.evaluate import report, to_class
 from tracker.market import fundamentals, returns, tone_versus_price
-from tracker.practice import questions
+from tracker.practice import past_rates, questions
 from tracker.report import render
 from tracker.scenario import cases
 from tracker.sentiment import cached, lexicon
@@ -208,22 +208,22 @@ def week(end, **now):
                                                     "stage": "accelerating" if v >= 15 else "steady"} for n, v in now.items()]}
 
 
-BASE = {True: 0.48, False: 0.13}
+RATES = [8, 20, 32, 38, 71]
 
 
 def test_forecast_is_settled_from_the_next_digest_and_scored(tmp_path):
     f = tmp_path / "f.csv"
-    rows = forecasts.update(f, week("2026-12-25", Chips=50, Power=20, Quiet=9), BASE)
+    rows = forecasts.update(f, week("2026-12-25", Chips=50, Power=20, Quiet=9), RATES)
     assert [(r["story"], r["threshold"], r["base_rate"], r["check_on"]) for r in rows] == [
-        ("Chips", 15.0, 48, "2027-01-01"), ("Power", 15.0, 48, "2027-01-01"), ("Quiet", 15.0, 13, "2027-01-01")]
-    assert forecasts.update(f, week("2026-12-25", Chips=50, Power=20, Quiet=9), BASE) == forecasts.load(f) and len(forecasts.load(f)) == 3
+        ("Chips", 15.0, 71, "2027-01-01"), ("Power", 15.0, 38, "2027-01-01"), ("Quiet", 15.0, 8, "2027-01-01")]
+    assert forecasts.update(f, week("2026-12-25", Chips=50, Power=20, Quiet=9), RATES) == forecasts.load(f) and len(forecasts.load(f)) == 3
     rows = forecasts.load(f)
     rows[0]["probability"], rows[1]["probability"] = "80", "70"
     forecasts.save(f, rows)
-    rows = forecasts.update(f, week("2027-01-01", Chips=30, Power=12, Quiet=9), BASE)
+    rows = forecasts.update(f, week("2027-01-01", Chips=30, Power=12, Quiet=9), RATES)
     assert [(r["outcome"], r["probability"]) for r in rows[:3]] == [("yes", "80"), ("no", "70"), ("no", "skipped")]
     s = forecasts.summary(rows, "2027-01-01")
-    assert s["scored"] == 2 and s["brier"] == pytest.approx((0.04 + 0.49) / 2) and s["base"] == pytest.approx((0.52 ** 2 + 0.48 ** 2) / 2)
+    assert s["scored"] == 2 and s["brier"] == pytest.approx((0.04 + 0.49) / 2) and s["base"] == pytest.approx((0.29 ** 2 + 0.38 ** 2) / 2)
     assert [(b["n"], b["came_true"]) for b in s["buckets"]] == [(1, 0), (1, 1)]
     assert len(s["need_probability"]) == 3
 
@@ -260,6 +260,13 @@ def test_practice_uses_the_same_cases_as_the_backtest():
     flagged, other = backtest.persistence(history, 1)
     cases = questions(history)
     assert [c["yes"] for c in cases if c["busy"]] == flagged and sorted(c["yes"] for c in cases if not c["busy"]) == sorted(other)
+
+
+def test_past_rate_depends_on_distance_from_the_line():
+    case = lambda share, yes: {"shares": [share], "bar": 10, "yes": yes}
+    rates = past_rates([case(5, False), case(8, False), case(8, True), case(10, True), case(14, True), case(20, False)])
+    assert rates == [0, 50, 100, 100, 0]
+    assert past_rates(questions(json.load(open("history/technology.json")))) == [9, 19, 32, 38, 71]
 
 
 def test_backtest_stage_uses_only_the_past():

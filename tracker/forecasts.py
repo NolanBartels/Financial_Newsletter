@@ -9,10 +9,10 @@ import datetime as dt
 from pathlib import Path
 
 from .analyze import MIN_GROWTH
+from .practice import ACTIVE, band
 
 FIELDS = ["made_on", "kind", "story", "question", "threshold", "check_on", "base_rate", "probability", "why", "outcome", "note"]
 PER_WEEK = 3
-ACTIVE = ("new", "accelerating")
 BUCKETS = ((0, 20), (20, 40), (40, 60), (60, 80), (80, 101))
 
 
@@ -58,7 +58,7 @@ def settle(rows, result):
             r["probability"] = "skipped"
 
 
-def propose(rows, result, base_rates):
+def propose(rows, result, rates):
     """Ask whether each busy story will still be busy next week. Stories that are not busy fill any gap."""
     if any(r["kind"] == "coverage" and r["made_on"] == result["end"] for r in rows):
         return
@@ -69,14 +69,14 @@ def propose(rows, result, base_rates):
         usual = sum(t["history"][:-1]) / len(t["history"][:-1])
         bar = round(MIN_GROWTH * usual, 1)
         rows.append({**dict.fromkeys(FIELDS, ""), "made_on": result["end"], "kind": "coverage", "story": t["name"], "threshold": bar, "check_on": str(check),
-                     "base_rate": round(100 * base_rates[t["stage"] in ACTIVE]),
+                     "base_rate": rates[band(t["history"][-1] / (MIN_GROWTH * usual))],
                      "question": f"Will '{t['name']}' come up in at least {bar} of every 1,000 sector stories in the week ending {check:%B} {check.day}? This week it was in {t['history'][-1]:.1f}."})
 
 
-def update(path, result, base_rates):
+def update(path, result, rates):
     rows = load(path)
     settle(rows, result)
-    propose(rows, result, base_rates)
+    propose(rows, result, rates)
     save(path, rows)
     return rows
 
