@@ -1,0 +1,2915 @@
+{
+ "sector": "Technology",
+ "start": "2026-12-26",
+ "end": "2027-01-01",
+ "stories": 4202,
+ "stories_by_week": [
+  6463,
+  12678,
+  11839,
+  9845,
+  10093,
+  8918,
+  8243,
+  5591,
+  4202
+ ],
+ "articles_scanned": 699924,
+ "investigate": [
+  "AI models",
+  "Singapore charges",
+  "Microsoft AI"
+ ],
+ "concentration": [
+  {
+   "term": "Cyberattacks",
+   "stage": "accelerating",
+   "weight": 55.0,
+   "negative_weight": 55.0,
+   "holdings": [
+    "MSFT",
+    "GOOGL",
+    "AMZN"
+   ]
+  },
+  {
+   "term": "Memory chips",
+   "stage": "accelerating",
+   "weight": 45.0,
+   "negative_weight": 35.0,
+   "holdings": [
+    "NVDA",
+    "AMD",
+    "AVGO"
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "name": "AI infrastructure",
+   "count": 29,
+   "per_1000": 6.901475487862923,
+   "base_per_1000": 10.09406857768034,
+   "growth": 0.691001017408748,
+   "z": -0.7388778383091936,
+   "history": [
+    20.269224818195884,
+    8.913077772519324,
+    9.122392093926852,
+    6.805485017775521,
+    8.917071237491331,
+    8.409957389549227,
+    11.16098507824821,
+    7.154355213736363,
+    6.901475487862923
+   ],
+   "outlets": 50,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.30524149007196055,
+    "base_tone": 0.16732444034263255,
+    "n": 29,
+    "change": 0.137917049729328,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "SANGRIX Closes US$36.36 Million Private Placement to Fund Its AI Infrastructure Strategy",
+     "outlet": "Cornwall Standard Freeholder",
+     "url": "https://www.standard-freeholder.com/press-releases/globe-newswire/sangrix-closes-us36-36-million-private-placement-to-fund-its-ai-infrastructure-strategy/"
+    },
+    {
+     "title": "5 AI Infrastructure Stocks With Massive Upside in 2027 - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/5-ai-infrastructure-stocks-massive-072002000.html"
+    },
+    {
+     "title": "Investors eye space as extension of AI infrastructure bets\u200b",
+     "outlet": "jamaica-gleaner.com",
+     "url": "https://jamaica-gleaner.com/article/business/20270101/investors-eye-space-extension-ai-infrastructure-bets"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.28
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "indirect",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "AI bubble",
+   "count": 7,
+   "per_1000": 1.6658733936220849,
+   "base_per_1000": 1.566239162428383,
+   "growth": 1.0552228507525663,
+   "z": 0.09659282565490691,
+   "history": [
+    3.558718861209964,
+    1.8141662722826946,
+    2.196131430019427,
+    1.9299136617572372,
+    0.6935499851382146,
+    1.009194886745907,
+    0.9705204415868008,
+    0.3577177606868181,
+    1.6658733936220849
+   ],
+   "outlets": 8,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.3280762266367674,
+    "base_tone": -0.2594252598957501,
+    "n": 7,
+    "change": -0.06865096674101728,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Investors brace for a wild 2027 as US curbs and tumbling stocks deflate Asia's AI bubble - myMotherLode.com",
+     "outlet": "myMotherLode.com - The Mother Lode's Local News, Sports, Weather, Movies, Classifieds, Yellow Pages, Real Estate",
+     "url": "https://mymotherlode.com/news/national/11417813/investors-brace-for-a-wild-2027-as-us-curbs-and-tumbling-stocks-deflate-asias-ai-bubble.html"
+    },
+    {
+     "title": "Burry says the AI bubble has burst. So why isn't he shorting Nvidia?",
+     "outlet": "investingLive",
+     "url": "https://investinglive.com/stocks/burry-says-the-ai-bubble-has-burst-so-why-isn-t-he-shorting-nvidia/"
+    },
+    {
+     "title": "Michael Burry says AI bubble is busted, questions Nvidia's reliance on Jensen Huang",
+     "outlet": "Seeking Alpha",
+     "url": "https://seekingalpha.com/news/4687083-michael-burry-says-ai-bubble-is-busted-questions-nvidias-reliance-on-jensen-huang"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.43
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "AI spending",
+   "count": 29,
+   "per_1000": 6.901475487862923,
+   "base_per_1000": 7.200072698542048,
+   "growth": 0.9598554694394502,
+   "z": -0.055419019099257505,
+   "history": [
+    20.269224818195884,
+    5.915759583530526,
+    5.912661542359997,
+    7.313357034027425,
+    4.7557713266620425,
+    3.9246467817896384,
+    5.216547373529055,
+    4.292613128241817,
+    6.901475487862923
+   ],
+   "outlets": 28,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.11340984920489378,
+    "base_tone": -0.22518975058024426,
+    "n": 29,
+    "change": 0.11177990137535049,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "South Korea's record export boom puts 2027 growth in AI investment's hands, say banking chiefs",
+     "outlet": "news.webindia123.com",
+     "url": "https://news.webindia123.com/news/Articles/Business/20270101/4539267.html"
+    },
+    {
+     "title": "India's semiconductor and AI investments gather pace in 2026, focus shifts to execution in 2027",
+     "outlet": "Calcutta News",
+     "url": "http://www.calcuttanews.net/news/279535873/india-semiconductor-and-ai-investments-gather-pace-in-2026-focus-shifts-to-execution-in-2027"
+    },
+    {
+     "title": "Indias semiconductor and AI investments gather pace in 2026, focus shifts to execution in 2027",
+     "outlet": "news.webindia123.com",
+     "url": "https://news.webindia123.com/news/Articles/Business/20261231/4539103.html"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.24,
+    "MSFT": 0.14
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Capital expenditure",
+   "count": 16,
+   "per_1000": 3.8077106139933363,
+   "base_per_1000": 2.9072452917125817,
+   "growth": 1.286295794728063,
+   "z": 0.5297333471456993,
+   "history": [
+    6.9627108154108,
+    2.0507966556239157,
+    1.9427316496325702,
+    2.3362112747587607,
+    2.179728524720103,
+    2.242655303879794,
+    3.396821545553803,
+    2.1463065641209087,
+    3.8077106139933363
+   ],
+   "outlets": 12,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.17747734021395445,
+    "base_tone": 0.09987059051180305,
+    "n": 16,
+    "change": 0.0776067497021514,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Gary Gensler's 2027 AI capex peak warning and what it means for Nvidia",
+     "outlet": "24/7 Wall St.",
+     "url": "https://247wallst.com/cards/a-former-sec-chair-putting-a-date-on-the-ai-capex-peak-matte-nvda-podcast-episode-01mb78vrmgz20fzm20c3h5t1pw"
+    },
+    {
+     "title": "Dan Ives Forecasts $1.5 Trillion in Big Tech Capital Spending | EconoTimes",
+     "outlet": "EconoTimes",
+     "url": "https://econotimes.com/Dan-Ives-Forecasts-1-5-Trillion-in-Big-Tech-Capital-Spending-1791238"
+    },
+    {
+     "title": "Orr\u00f6n Energy Secures 4 GW of German Grid Capacity, Hikes Capex by 60% | OilPrice.com",
+     "outlet": "OilPrice.com",
+     "url": "https://oilprice.com/Company-News/Orrn-Energy-Secures-4-GW-of-German-Grid-Capacity-Hikes-Capex-by-60.html"
+    }
+   ],
+   "co_mentions": {
+    "AMZN": 0.25,
+    "MSFT": 0.19,
+    "NVDA": 0.12
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Data center demand",
+   "count": 31,
+   "per_1000": 7.377439314612089,
+   "base_per_1000": 7.9125571381552815,
+   "growth": 0.9343457138037085,
+   "z": -0.1705567451424991,
+   "history": [
+    15.472690700912889,
+    6.231266761318819,
+    6.081594729284568,
+    6.399187404773997,
+    7.133656989993065,
+    7.625028033191298,
+    6.3083828703142055,
+    8.048649615453407,
+    7.377439314612089
+   ],
+   "outlets": 35,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.024696334315243585,
+    "base_tone": 0.05362883967240958,
+    "n": 31,
+    "change": -0.028932505357165992,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Texas lawmakers take aim at data center boom, testing state's business-friendly ways - Tyler Morning Telegraph",
+     "outlet": "Tyler Morning Telegraph",
+     "url": "https://tylerpaper.com/2026/12/28/texas-lawmakers-take-aim-at-data-center-boom-testing-states-business-friendly-ways/"
+    },
+    {
+     "title": "Australia's $115 billion data centre boom is taking off. But at what cost? | Cedar News",
+     "outlet": "Cedar News",
+     "url": "https://cedarnews.net/newstasks/1348166/australias-115-billion-data-centre-boom-taking/"
+    },
+    {
+     "title": "India's AI data centre boom hits a crossroads as officials urge states to weigh costs",
+     "outlet": "The Straits Times",
+     "url": "https://www.straitstimes.com/asia/south-asia/indias-ai-data-centre-boom-hits-a-crossroads-as-officials-urge-states-to-weigh-costs"
+    }
+   ],
+   "co_mentions": {},
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "direct",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Data center power",
+   "count": 30,
+   "per_1000": 7.139457401237506,
+   "base_per_1000": 7.808099918653572,
+   "growth": 0.916898369743833,
+   "z": -0.28190434116387414,
+   "history": [
+    8.664706792511218,
+    6.389020350212967,
+    7.433060224681138,
+    4.875571356018283,
+    7.034578420687605,
+    6.3915676160574115,
+    8.977314084677909,
+    12.698980504382044,
+    7.139457401237506
+   ],
+   "outlets": 27,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.010654578978816668,
+    "base_tone": 0.0771242364620169,
+    "n": 30,
+    "change": -0.06646965748320023,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "5 States With The Highest Electricity Bills (And Where They Rank In Solar Production) - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/5-states-highest-electricity-bills-014700000.html"
+    },
+    {
+     "title": "Athens worries about Piketon data center power pollution",
+     "outlet": "The Pike County News Watchman",
+     "url": "http://www.newswatchman.com/newsletters/athens-worries-about-piketon-data-center-power-pollution/article_7237eec1-77dd-4bf5-8613-69375a3bb795.html"
+    },
+    {
+     "title": "Amazon Just Locked Up 20 Years of Nuclear Power. Here's the Stock to Research Before Investing More in AMZN",
+     "outlet": "24/7 Wall St.",
+     "url": "https://247wallst.com/investing/2026/12/30/amazon-just-locked-up-20-years-of-nuclear-power-heres-the-stock-to-research-before-investing-more-in-amzn/"
+    }
+   ],
+   "co_mentions": {
+    "AMZN": 0.13
+   },
+   "related": [],
+   "exposure": {
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "NVDA": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "indirect",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Data center opposition",
+   "count": 35,
+   "per_1000": 8.329366968110422,
+   "base_per_1000": 9.444123987977441,
+   "growth": 0.8848641988401148,
+   "z": -0.2657304935321888,
+   "history": [
+    18.721955748104595,
+    8.282063416942735,
+    10.051524622011994,
+    4.164550533265617,
+    7.629049836520361,
+    7.512895267997309,
+    10.06914958146306,
+    9.121802897513861,
+    8.329366968110422
+   ],
+   "outlets": 35,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.32387319909674783,
+    "base_tone": -0.4386469358466117,
+    "n": 35,
+    "change": 0.11477373674986385,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "North Dakota township enacts data center moratorium but proposed project still alive",
+     "outlet": "Prairie Public News | North Dakota News & NPR",
+     "url": "https://news.prairiepublic.org/local-news/2026-12-28/north-dakota-township-enacts-data-center-moratorium-but-proposed-project-still-alive"
+    },
+    {
+     "title": "Hearing Set In St. Mary's County For Consideration Of Data Center Moratorium",
+     "outlet": "977 The Bay",
+     "url": "https://977thebay.com/local-news/34b67cea2b18cfcf01dd86e3ae39e27d"
+    },
+    {
+     "title": "Revised Public Notice Of St. Mary's County Commissioners Meeting To Consider Public Input For Data Center Moratorium",
+     "outlet": "SOUTHERN MARYLAND'S COUNTRY STATION, COUNTRY 102.9 WKIK",
+     "url": "https://country1029wkik.com/local-news/eb2bcd1b1afab9627415aee5dc973c91"
+    }
+   ],
+   "co_mentions": {},
+   "related": [],
+   "exposure": {
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "NVDA": {
+     "type": "indirect",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Export controls",
+   "count": 237,
+   "per_1000": 56.4017134697763,
+   "base_per_1000": 33.70772899930336,
+   "growth": 1.66853761080011,
+   "z": 0.7242677545802111,
+   "history": [
+    1.8567228841095467,
+    14.040069411579113,
+    29.98564067911141,
+    24.174707973590657,
+    40.225899138016445,
+    23.772146221125812,
+    29.72218852359578,
+    105.88445716329815,
+    56.4017134697763
+   ],
+   "outlets": 411,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.3074323838079969,
+    "base_tone": -0.353589097316782,
+    "n": 150,
+    "change": 0.046156713508785085,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Trump abandons pledge to sign chip bill, leaving China export curbs to take effect",
+     "outlet": "WHAM",
+     "url": "https://13wham.com/news/nation-world/trump-abandons-pledge-to-sign-chip-bill-leaving-china-export-curbs-to-take-effect"
+    },
+    {
+     "title": "Citing pressure of 'damaging ties with China', Trump refuses to sign AI Chip export control bill, allows it to take effect",
+     "outlet": "Taiwan Sun",
+     "url": "http://www.taiwansun.com/news/279528613/citing-pressure-of-damaging-ties-with-china-trump-refuses-to-sign-ai-chip-export-control-bill-allows-it-to-take-effect"
+    },
+    {
+     "title": "Trump to allow China AI chip export bill to become law",
+     "outlet": "bordermail.com.au",
+     "url": "https://www.bordermail.com.au/story/9414400/trump-to-allow-china-ai-chip-export-bill-to-become-law/"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.25
+   },
+   "related": [
+    "become law",
+    "won't sign",
+    "law without",
+    "become law without"
+   ],
+   "exposure": {
+    "NVDA": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Tariffs",
+   "count": 11,
+   "per_1000": 2.617801047120419,
+   "base_per_1000": 3.0947463851899055,
+   "growth": 0.8568904226981473,
+   "z": -0.2759254342187576,
+   "history": [
+    2.6303574191551915,
+    1.4986590944943998,
+    1.520398682321142,
+    6.500761808024378,
+    2.2788070940255625,
+    2.466920834267773,
+    3.032876379958753,
+    4.829189769272045,
+    2.617801047120419
+   ],
+   "outlets": 10,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.17619202895597977,
+    "base_tone": -0.2240875455009383,
+    "n": 11,
+    "change": 0.04789551654495852,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Trump unveils 15pct tariff on copper imports",
+     "outlet": "article.wn.com",
+     "url": "https://article.wn.com/view/2027/01/01/Trump_unveils_15pct_tariff_on_copper_imports/"
+    },
+    {
+     "title": "Ohio regulators OK two new data center tariffs",
+     "outlet": "Fort Wayne Journal Gazette",
+     "url": "https://www.journalgazette.net/local/ohio/ohio-regulators-ok-two-new-data-center-tariffs/article_8ca6c52d-60c7-4263-854b-c678f4c7880d.html"
+    },
+    {
+     "title": "US copper tariffs may raise costs for Indian manufacturers, unsettle supply chains | Mint",
+     "outlet": "mint",
+     "url": "https://www.livemint.com/industry/manufacturing/us-copper-tariffs-may-raise-costs-for-indian-manufacturers-unsettle-supply-chains-11798706975153.html"
+    }
+   ],
+   "co_mentions": {},
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Custom chips",
+   "count": 16,
+   "per_1000": 3.8077106139933363,
+   "base_per_1000": 4.12109386815083,
+   "growth": 0.9281078673865525,
+   "z": -0.30768519551836576,
+   "history": [
+    4.0228995822373514,
+    5.048114844612715,
+    2.8718641777177125,
+    2.7425088877602843,
+    5.053007034578421,
+    4.148912312177618,
+    4.609972097537304,
+    4.471472008585226,
+    3.8077106139933363
+   ],
+   "outlets": 13,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.4929091845018168,
+    "base_tone": 0.3077345842569573,
+    "n": 16,
+    "change": 0.1851746002448595,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Should Nvidia Investors Be Worried About Anthropic's Custom Chip Deals? | The Motley Fool",
+     "outlet": "The Motley Fool",
+     "url": "https://www.fool.com/investing/2026/12/29/should-nvidia-investors-be-worried-about-anthropics-custom-chip-deals/?source=iedfolrf0000001"
+    },
+    {
+     "title": "Amazon: Accelerating AWS Growth, Custom Silicon, Improving Retail Margins, And An Attractive Valuation",
+     "outlet": "Seeking Alpha",
+     "url": "https://seekingalpha.com/article/4980378-amazon-accelerating-aws-growth-custom-silicon-improving-retail-margins-and-an-attractive-valuation"
+    },
+    {
+     "title": "Oracle Secures $15.7 Billion From Broadcom For Jalape\u00f1o OpenAI's Custom AI Chips",
+     "outlet": "Ventureburn",
+     "url": "https://ventureburn.com/oracle-secures-15-7-billion-broadcom-openai-jalapeno-chips/"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.69,
+    "AVGO": 0.44,
+    "AMZN": 0.25,
+    "GOOGL": 0.25
+   },
+   "related": [],
+   "exposure": {
+    "AVGO": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "NVDA": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "GPUs",
+   "count": 75,
+   "per_1000": 17.848643503093765,
+   "base_per_1000": 12.463638107266798,
+   "growth": 1.423962092006831,
+   "z": 3.0973095291323793,
+   "history": [
+    12.53287946773944,
+    11.989272755955199,
+    11.909789678182278,
+    11.579481970543423,
+    14.26731397998613,
+    10.65261269342902,
+    14.436491568603664,
+    12.341262743695223,
+    17.848643503093765
+   ],
+   "outlets": 52,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.1886716982846459,
+    "base_tone": 0.11603476787013196,
+    "n": 75,
+    "change": 0.07263693041451393,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Forget GPUs for a Moment. Amazon Has Another Way to Profit From the AI Boom. | The Motley Fool",
+     "outlet": "The Motley Fool",
+     "url": "https://www.fool.com/investing/2026/12/28/forget-gpus-for-a-moment-amazon-has-another-way-to-profit-from-the-ai-boom/"
+    },
+    {
+     "title": "Musk's xAI model plans and SpaceX's reported Google GPU deal spark debate over AI compute economics \u00b7 Digg",
+     "outlet": "Digg",
+     "url": "https://digg.com/world-business/x59rycwa"
+    },
+    {
+     "title": "Musk Says SpaceX Uses 220,000 Nvidia GPUs to Train AI Model | EconoTimes",
+     "outlet": "EconoTimes",
+     "url": "https://econotimes.com/Musk-Says-SpaceX-Uses-220-000-Nvidia-GPUs-to-Train-AI-Model-1789860"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.72,
+    "AMD": 0.15
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "direct",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Memory chips",
+   "count": 34,
+   "per_1000": 8.09138505473584,
+   "base_per_1000": 4.0573445933695265,
+   "growth": 1.9391696894362862,
+   "z": 3.7920999601365457,
+   "history": [
+    5.260714838310383,
+    2.918441394541726,
+    3.716530112340569,
+    3.7582529202640935,
+    3.170514217774695,
+    3.812514016595649,
+    6.065752759917506,
+    3.75603648721159,
+    8.09138505473584
+   ],
+   "outlets": 19,
+   "volume": "rising",
+   "stage": "accelerating",
+   "tone": {
+    "tone": 0.34484519723656715,
+    "base_tone": 0.07778470003665902,
+    "n": 34,
+    "change": 0.2670604971999081,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "Micron Says 2027 High-Bandwidth Memory Capacity Is Sold Out | EconoTimes",
+     "outlet": "EconoTimes",
+     "url": "https://econotimes.com/Micron-Says-2027-High-Bandwidth-Memory-Capacity-Is-Sold-Out-1790384"
+    },
+    {
+     "title": "Samsung to Lead DRAM Market With 38% Share in 2026 as AI Memory Demand Reshapes Chip Industry - TelecomLead Samsung Leads DRAM Market With 38% Share in 2026",
+     "outlet": "TelecomLead",
+     "url": "https://telecomlead.com/semiconductor/samsung-dram-market-share-2026-ai-memory-customers-129235"
+    },
+    {
+     "title": "SK Hynix starts making next-generation AI memory chips as Samsung closes in",
+     "outlet": "The Business Times",
+     "url": "https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/sk-hynix-starts-making-next-generation-ai-memory-chips-samsung-closes"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.15
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "negative",
+     "lean": "possible headwind"
+    },
+    "AMD": {
+     "type": "negative",
+     "lean": "possible headwind"
+    },
+    "AVGO": {
+     "type": "indirect",
+     "lean": "possible tailwind"
+    }
+   }
+  },
+  {
+   "name": "Chip shortage",
+   "count": 6,
+   "per_1000": 1.4278914802475011,
+   "base_per_1000": 0.836454068504135,
+   "growth": 1.5504631469147199,
+   "z": 1.1696247365105674,
+   "history": [
+    1.3925421630821602,
+    0.5521375611295156,
+    0.5912661542359996,
+    0.6094464195022854,
+    0.6935499851382146,
+    1.3455931823278764,
+    0.9705204415868008,
+    0.5365766410302272,
+    1.4278914802475011
+   ],
+   "outlets": 6,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.48016566038131714,
+    "base_tone": -0.35506387774722054,
+    "n": 6,
+    "change": -0.1251017826340966,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Nvidia: Why I Just Doubled My Position Before 2027",
+     "outlet": "Seeking Alpha",
+     "url": "https://seekingalpha.com/article/4981093-nvidia-why-i-just-doubled-my-position-before-2027"
+    },
+    {
+     "title": "AMD Stock Is Up 125% in 2026, and a New AI Agent Test Hands It Another Win Over Intel - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/amd-stock-125-2026-ai-140706000.html"
+    },
+    {
+     "title": "How AI data centers are making everything more expensive",
+     "outlet": "Business Insider",
+     "url": "https://www.businessinsider.com/how-ai-data-centers-are-making-everything-more-expensive-2026-8"
+    }
+   ],
+   "co_mentions": {
+    "AMD": 0.33,
+    "NVDA": 0.17
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Antitrust",
+   "count": 11,
+   "per_1000": 2.617801047120419,
+   "base_per_1000": 1.5391127823409898,
+   "growth": 1.6069953769937282,
+   "z": 1.6587032390761096,
+   "history": [
+    2.4756305121460622,
+    1.2620287111531787,
+    1.2669989019342849,
+    1.5236160487557135,
+    1.1889428316655106,
+    2.130522538685804,
+    1.213150551983501,
+    1.2520121624038634,
+    2.617801047120419
+   ],
+   "outlets": 10,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.31822965133257886,
+    "base_tone": -0.4633747249079699,
+    "n": 11,
+    "change": 0.14514507357539103,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "China's Monopoly vs. Trump's Cards | Daily Reckoning",
+     "outlet": "Daily Reckoning",
+     "url": "http://dailyreckoning.com/post/chinas-monopoly-vs-trumps-cards"
+    },
+    {
+     "title": "Google faces EU anti-trust probe for jobs search tool",
+     "outlet": "la-regeneration.com",
+     "url": "http://www.la-regeneration.com/actualites/2267-google-faces-eu-anti-trust-probe-for-jobs-search-tool"
+    },
+    {
+     "title": "Turkish antitrust body steps up AI market oversight targeting Google, Meta",
+     "outlet": "Anadolu",
+     "url": "https://aa.com.tr/en/turkiye/turkish-antitrust-body-steps-up-ai-market-oversight-targeting-google-meta/4173760"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.55,
+    "AMZN": 0.27
+   },
+   "related": [],
+   "exposure": {
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "NVDA": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "AI regulation",
+   "count": 19,
+   "per_1000": 4.521656354117087,
+   "base_per_1000": 3.8587851194932945,
+   "growth": 1.1618034975642146,
+   "z": 0.2276118360078271,
+   "history": [
+    6.343803187374284,
+    1.3409055056002526,
+    1.6893318692457133,
+    1.320467242254952,
+    1.0898642623600514,
+    7.512895267997309,
+    3.8820817663472034,
+    7.690931854766589,
+    4.521656354117087
+   ],
+   "outlets": 17,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.09925052053049992,
+    "base_tone": -0.2890969530496075,
+    "n": 19,
+    "change": 0.18984643251910754,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "The AI Execs are Getting Called to Congress to Testify on AI Safety AI Executives to Testify Before Congress on AI Safety",
+     "outlet": "Gizmodo",
+     "url": "https://gizmodo.com/the-ai-execs-are-getting-called-to-congress-to-testify-on-ai-safety-2000858246"
+    },
+    {
+     "title": "Sundar Pichai, Elon Musk and Sam Altman to Face Congressional Hearing on AI Regulation - INDIA New England News",
+     "outlet": "INDIA New England News",
+     "url": "https://indianewengland.com/sundar-pichai-elon-musk-and-sam-altman-to-face-congressional-hearing-on-ai-regulation/"
+    },
+    {
+     "title": "Amodei, Altman, Zuckerberg, Musk to face Congress at AI safety hearing",
+     "outlet": "Seeking Alpha",
+     "url": "https://seekingalpha.com/news/4687282-amodei-altman-zuckerberg-musk-to-face-congress-at-ai-safety-hearing"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.63,
+    "MSFT": 0.21
+   },
+   "related": [],
+   "exposure": {
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Copyright lawsuits",
+   "count": 1,
+   "per_1000": 0.23798191337458352,
+   "base_per_1000": 0.8401523155948326,
+   "growth": 0.4414699153037177,
+   "z": -0.5031764527755332,
+   "history": [
+    3.7134457682190933,
+    0.8676447389178104,
+    0.16893318692457132,
+    0.1015744032503809,
+    0.09907856930545922,
+    0.4485310607759588,
+    0.6065752759917505,
+    0.7154355213736362,
+    0.23798191337458352
+   ],
+   "outlets": 1,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.7827185392379761,
+    "base_tone": -0.46885444714616126,
+    "n": 1,
+    "change": -0.3138640920918148,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "The New York Times sued OpenAI and Microsoft over their use of copyrighted work",
+     "outlet": "The Southern Gazette",
+     "url": "https://www.southerngazette.ca/the-new-york-times-sued-openai-and-microsoft-over-their-use-of-copyrighted-work/"
+    }
+   ],
+   "co_mentions": {
+    "MSFT": 1.0
+   },
+   "related": [],
+   "exposure": {
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Cloud growth",
+   "count": 32,
+   "per_1000": 7.615421227986673,
+   "base_per_1000": 15.125138472989661,
+   "growth": 0.5111854196190284,
+   "z": -0.6203873492523991,
+   "history": [
+    12.223425653721183,
+    9.938476100331282,
+    9.291325280851423,
+    9.243270695784663,
+    12.979292579015159,
+    11.886073110562906,
+    44.88657042338954,
+    10.552673940261133,
+    7.615421227986673
+   ],
+   "outlets": 74,
+   "volume": "steady",
+   "stage": "fading",
+   "tone": {
+    "tone": -0.04239856090862304,
+    "base_tone": 0.13133816616514957,
+    "n": 32,
+    "change": -0.1737367270737726,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Hacker breaks into Google cloud testing site, takes AI code",
+     "outlet": "Bangladesh Sun",
+     "url": "http://www.bangladeshsun.com/news/279532262/hacker-breaks-into-google-cloud-testing-site-takes-ai-code"
+    },
+    {
+     "title": "Hackers bypassed Google Cloud security: Alphabet admitted to the targeted exfiltration of model code",
+     "outlet": "PravdaReport",
+     "url": "https://pravdareport.com/news/world/178596-alphabet-gemini-ai-model-code-theft/"
+    },
+    {
+     "title": "Azure outage hits MongoDB, Snowflake, and others as cloud redundancy falls short",
+     "outlet": "Computerworld",
+     "url": "https://www.computerworld.com/article/4260343/azure-outage-hits-mongodb-snowflake-and-others-as-cloud-redundancy-falls-short-2.html"
+    }
+   ],
+   "co_mentions": {
+    "MSFT": 0.41,
+    "AMZN": 0.41,
+    "GOOGL": 0.28
+   },
+   "related": [],
+   "exposure": {
+    "MSFT": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "direct",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "AI agents",
+   "count": 50,
+   "per_1000": 11.899095668729176,
+   "base_per_1000": 11.55727457764374,
+   "growth": 1.0289795386260334,
+   "z": 0.09567142938940171,
+   "history": [
+    8.355252978492961,
+    8.676447389178103,
+    9.882591435087422,
+    7.719654647028949,
+    17.140592489844447,
+    16.147118187934513,
+    12.374135630231711,
+    12.162403863351816,
+    11.899095668729176
+   ],
+   "outlets": 100,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.1202337254397571,
+    "base_tone": 0.15066099859255325,
+    "n": 50,
+    "change": -0.27089472403231035,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "Google gave AI agents the keys to your newsroom's inbox - Editor and Publisher",
+     "outlet": "Editor and Publisher",
+     "url": "http://www.editorandpublisher.com/stories/google-gave-ai-agents-the-keys-to-your-newsrooms-inbox,265059"
+    },
+    {
+     "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+     "outlet": "The GitHub Blog",
+     "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
+    },
+    {
+     "title": "Microsoft AI CEO Calls for Ban on Self-Sustaining AI Agents",
+     "outlet": "Cointelegraph",
+     "url": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents"
+    }
+   ],
+   "co_mentions": {
+    "MSFT": 0.42,
+    "GOOGL": 0.24,
+    "AMZN": 0.16
+   },
+   "related": [],
+   "exposure": {
+    "MSFT": {
+     "type": "direct",
+     "lean": "possible headwind"
+    },
+    "GOOGL": {
+     "type": "direct",
+     "lean": "possible headwind"
+    },
+    "AMZN": {
+     "type": "direct",
+     "lean": "possible headwind"
+    },
+    "NVDA": {
+     "type": "indirect",
+     "lean": "possible headwind"
+    }
+   }
+  },
+  {
+   "name": "Layoffs",
+   "count": 11,
+   "per_1000": 2.617801047120419,
+   "base_per_1000": 2.5533080570267592,
+   "growth": 1.0231050843078071,
+   "z": 0.05240731773444314,
+   "history": [
+    3.7134457682190933,
+    2.129673450070989,
+    1.013599121547428,
+    3.5551041137633317,
+    4.557614188051125,
+    1.9062570082978245,
+    1.9410408831736017,
+    1.6097299230906814,
+    2.617801047120419
+   ],
+   "outlets": 10,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.67379526455294,
+    "base_tone": -0.8559660197746369,
+    "n": 11,
+    "change": 0.1821707552216969,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Job cuts spread across the tech industry, with Microsoft laying off 10,000 people",
+     "outlet": "The Digby Courier",
+     "url": "https://www.digbycourier.ca/job-cuts-spread-across-the-tech-industry-with-microsoft-laying-off-10000-people/"
+    },
+    {
+     "title": "America's 2026 corporate layoff wave: Which companies cut the most jobs?",
+     "outlet": "The American Bazaar",
+     "url": "https://americanbazaaronline.com/2026/12/31/americas-2026-corporate-layoff-wave-495745/"
+    },
+    {
+     "title": "Ex-Amazon, Microsoft employee wakes up to layoff email less than 3 weeks into new job; reveals what happened - The Economic Times",
+     "outlet": "The Economic Times",
+     "url": "https://economictimes.indiatimes.com/lifestyle/human-interest/ex-amazon-microsoft-employee-wakes-up-to-layoff-email-less-than-3-weeks-into-new-job-reveals-what-happened/articleshow/137081115.cms"
+    }
+   ],
+   "co_mentions": {
+    "AMZN": 0.73,
+    "MSFT": 0.36
+   },
+   "related": [],
+   "exposure": {
+    "MSFT": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "direct",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Cyberattacks",
+   "count": 120,
+   "per_1000": 28.557829604950022,
+   "base_per_1000": 9.979655684047154,
+   "growth": 2.8182455331544327,
+   "z": 2.854165346066132,
+   "history": [
+    1.5472690700912888,
+    6.310143555765894,
+    14.612720668975419,
+    5.58659217877095,
+    4.7557713266620425,
+    11.549674814980937,
+    20.98750454931457,
+    14.487569307816132,
+    28.557829604950022
+   ],
+   "outlets": 253,
+   "volume": "rising",
+   "stage": "accelerating",
+   "tone": {
+    "tone": -0.5656893914668923,
+    "base_tone": -0.48333714872640837,
+    "n": 120,
+    "change": -0.08235224274048397,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Microsoft introduces MAI Cyber 2 Flash to cut AI-powered cybersecurity costs, expand vulnerability detection",
+     "outlet": "Haiti Sun",
+     "url": "http://www.haitisun.com/news/279537493/microsoft-introduces-mai-cyber-2-flash-to-cut-ai-powered-cybersecurity-costs-expand-vulnerability-detection"
+    },
+    {
+     "title": "Google says hacker stole code of two Gemini AI models in data breach",
+     "outlet": "Nikkei Asia",
+     "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach"
+    },
+    {
+     "title": "Google's AI code stolen in Christmas cyberattack",
+     "outlet": "examiner.com.au",
+     "url": "https://www.examiner.com.au/story/9415486/googles-ai-code-stolen-in-christmas-cyberattack/"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.73,
+    "MSFT": 0.18
+   },
+   "related": [
+    "gemini ai models",
+    "gemini ai",
+    "testing environment",
+    "cloud testing"
+   ],
+   "exposure": {
+    "MSFT": {
+     "type": "negative",
+     "lean": "possible headwind"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "possible headwind"
+    },
+    "AMZN": {
+     "type": "negative",
+     "lean": "possible headwind"
+    }
+   }
+  },
+  {
+   "name": "Outages",
+   "count": 15,
+   "per_1000": 3.569728700618753,
+   "base_per_1000": 32.95150227272005,
+   "growth": 0.11472641733879821,
+   "z": -0.7538921754334404,
+   "history": [
+    1.2378152560730311,
+    101.75106483672504,
+    78.55393191992567,
+    19.19756221432199,
+    5.746557019716636,
+    4.485310607759588,
+    48.526022079340045,
+    4.113754247898409,
+    3.569728700618753
+   ],
+   "outlets": 17,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.49154437656203903,
+    "base_tone": -0.6412121959688133,
+    "n": 15,
+    "change": 0.14966781940677426,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "When Cloud Outages Become a Cybersecurity Risk",
+     "outlet": "govinfosecurity.com",
+     "url": "https://www.govinfosecurity.com/blogs/when-cloud-outages-become-cybersecurity-risk-p-4281"
+    },
+    {
+     "title": "From Google to Samsung: Tracking Cyberattacks, Web Outages",
+     "outlet": "Insurance Journal",
+     "url": "https://www.insurancejournal.com/news/national/2026/12/08/894921.htm"
+    },
+    {
+     "title": "SharePoint outages due to possible cyber attack trigger enhanced monitoring across Montana",
+     "outlet": "NonStop Local Billings",
+     "url": "https://www.kulr8.com/montana/sharepoint-outages-due-to-possible-cyber-attack-trigger-enhanced-monitoring-across-montana/article_a6048930-c408-5879-a003-8e9ffa1d1f42.html"
+    }
+   ],
+   "co_mentions": {
+    "MSFT": 0.67
+   },
+   "related": [],
+   "exposure": {
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Quantum computing",
+   "count": 9,
+   "per_1000": 2.1418372203712517,
+   "base_per_1000": 2.2312042792655955,
+   "growth": 0.9638070797736042,
+   "z": -0.08637830441247432,
+   "history": [
+    1.5472690700912888,
+    1.893043066729768,
+    1.6893318692457133,
+    0.6094464195022854,
+    2.57604280194194,
+    3.812514016595649,
+    3.396821545553803,
+    2.3251654444643175,
+    2.1418372203712517
+   ],
+   "outlets": 10,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.5087184838743674,
+    "base_tone": 0.30919208770760526,
+    "n": 9,
+    "change": 0.1995263961667621,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico",
+     "outlet": "UNM UCAM Newsroom",
+     "url": "https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico"
+    },
+    {
+     "title": "IBM, Fermilab, and NVIDIA Announce Plans for New Co-Design Platform to Accelerate the Development of Next-Generation, Modular Quantum Computers",
+     "outlet": "IBM Newsroom",
+     "url": "https://newsroom.ibm.com/2026-11-16-ibm,-fermilab,-and-nvidia-announce-plans-for-new-co-design-platform-to-accelerate-the-development-of-next-generation,-modular-quantum-computers"
+    },
+    {
+     "title": "Microsoft's New Quantum Chip Boosts Reliability by 1000 Times",
+     "outlet": "electropages.com",
+     "url": "https://www.electropages.com/blog/2026/12/microsoft-reveals-new-quantum-chip-1000-times-more-reliability"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.44,
+    "MSFT": 0.33,
+    "NVDA": 0.22
+   },
+   "related": [],
+   "exposure": {
+    "GOOGL": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "NVDA": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "direct",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Robotics",
+   "count": 23,
+   "per_1000": 5.473584007615421,
+   "base_per_1000": 4.552616899364992,
+   "growth": 1.192244674256862,
+   "z": 0.574504168085463,
+   "history": [
+    6.343803187374284,
+    4.417100489036125,
+    4.4767294535011395,
+    3.35195530726257,
+    6.1428712969384724,
+    6.055169320475443,
+    1.6984107727769016,
+    3.9348953675549994,
+    5.473584007615421
+   ],
+   "outlets": 22,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.26919512232036696,
+    "base_tone": 0.2590262755408735,
+    "n": 23,
+    "change": 0.010168846779493479,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Physical AI's big year came with warning signs of a possible slowdown",
+     "outlet": "article.wn.com",
+     "url": "https://article.wn.com/view/2027/01/01/Physical_AI_s_big_year_came_with_warning_signs_of_a_possible/"
+    },
+    {
+     "title": "Microsoft's AI chief predicts 100,000+ humanoid robot shipments and AI-run companies in 2027 \u00b7 Digg",
+     "outlet": "Digg",
+     "url": "https://digg.com/tech/0i80iz5z"
+    },
+    {
+     "title": "Samsung to deploy humanoid robots in production lines by latter half of 2027",
+     "outlet": "Hankyoreh",
+     "url": "https://english.hani.co.kr/arti/english_edition/e_business/1289770.html"
+    }
+   ],
+   "co_mentions": {
+    "MSFT": 0.26,
+    "NVDA": 0.22,
+    "AMZN": 0.13
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "direct",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Robotaxis",
+   "count": 0,
+   "per_1000": 0.0,
+   "base_per_1000": 0.6432028067387994,
+   "growth": 0.2700704040169491,
+   "z": -1.4045670499956149,
+   "history": [
+    0.7736345350456444,
+    0.236630383341221,
+    0.8446659346228567,
+    0.8125952260030472,
+    1.0898642623600514,
+    0.6727965911639382,
+    0.0,
+    0.7154355213736362,
+    0.0
+   ],
+   "outlets": 0,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": null,
+    "base_tone": 0.06342831452819685,
+    "n": 0,
+    "change": null,
+    "shifted": false
+   },
+   "links": [],
+   "co_mentions": {},
+   "related": [],
+   "exposure": {
+    "GOOGL": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "NVDA": {
+     "type": "indirect",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Stock buybacks",
+   "count": 3,
+   "per_1000": 0.7139457401237506,
+   "base_per_1000": 0.8006461688130542,
+   "growth": 0.9165240857856561,
+   "z": -0.1743890607093197,
+   "history": [
+    0.9283614420547733,
+    0.473260766682442,
+    0.8446659346228567,
+    0.3047232097511427,
+    0.49539284652729615,
+    1.7941242431038351,
+    0.8492053863884508,
+    0.7154355213736362,
+    0.7139457401237506
+   ],
+   "outlets": 3,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.4953458073238532,
+    "base_tone": 0.22226081361547548,
+    "n": 3,
+    "change": 0.2730849937083777,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Nvidia's $227 Billion Buyback Authorization Is a Standing Bid Under NVDA",
+     "outlet": "24/7 Wall St.",
+     "url": "https://247wallst.com/cards/nvda-xpost-01maw3rq7eyceekf0ja8c4jtyc"
+    },
+    {
+     "title": "Micron's Deep Discount to Walmart Baffles Ross Gerber, Who Sees a Massive Buyback Opportunity - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/microns-deep-discount-walmart-baffles-082513000.html"
+    },
+    {
+     "title": "Nvidia Plans $227 Billion Stock Buyback in 5 Quarters, Beating Apple's Record Pace: Time to Buy NVDA?",
+     "outlet": "International Business Times",
+     "url": "https://www.ibtimes.com.au/nvidia-record-share-buyback-plan-2028-1882255"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.67
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "direct",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "direct",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Debt financing",
+   "count": 1,
+   "per_1000": 0.23798191337458352,
+   "base_per_1000": 0.6515567284588141,
+   "growth": 0.535068185197862,
+   "z": -0.5500894024290087,
+   "history": [
+    2.4756305121460622,
+    0.39438397223536836,
+    0.6757327476982853,
+    0.2031488065007618,
+    0.3963142772218369,
+    0.2242655303879794,
+    0.4852602207934004,
+    0.3577177606868181,
+    0.23798191337458352
+   ],
+   "outlets": 1,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.07528913021087646,
+    "base_tone": 0.1308941901769749,
+    "n": 1,
+    "change": -0.20618332038785137,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Warren Buffett's will, Nvidia's scandal, and $4 gas: The 10 biggest economic stories of 20261 | Fortune",
+     "outlet": "Fortune",
+     "url": "https://fortune.com/2026/12/31/top-economic-stories-2026-nvidia-buffett-gas-prices/"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 1.0
+   },
+   "related": [],
+   "exposure": {
+    "AMZN": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "negative",
+     "lean": "unclear"
+    },
+    "NVDA": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "indirect",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Analyst upgrades",
+   "count": 0,
+   "per_1000": 0.0,
+   "base_per_1000": 0.593987660203463,
+   "growth": 0.2860464143551502,
+   "z": -1.3349091963613486,
+   "history": [
+    1.2378152560730311,
+    0.5521375611295156,
+    0.5912661542359996,
+    0.5078720162519045,
+    0.49539284652729615,
+    0.2242655303879794,
+    0.6065752759917505,
+    0.5365766410302272,
+    0.0
+   ],
+   "outlets": 0,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": null,
+    "base_tone": 0.5151251521671102,
+    "n": 0,
+    "change": null,
+    "shifted": false
+   },
+   "links": [],
+   "co_mentions": {},
+   "related": [],
+   "exposure": {}
+  },
+  {
+   "name": "Analyst downgrades",
+   "count": 0,
+   "per_1000": 0.0,
+   "base_per_1000": 1.594413119288579,
+   "growth": 0.12987478634926544,
+   "z": -1.0012362494208702,
+   "history": [
+    1.0830883490639023,
+    2.9973181889887996,
+    0.8446659346228567,
+    0.7110208227526664,
+    0.49539284652729615,
+    1.009194886745907,
+    0.6065752759917505,
+    5.0080486496154535,
+    0.0
+   ],
+   "outlets": 0,
+   "volume": "steady",
+   "stage": "fading",
+   "tone": {
+    "tone": null,
+    "base_tone": -0.696504161035249,
+    "n": 0,
+    "change": null,
+    "shifted": false
+   },
+   "links": [],
+   "co_mentions": {},
+   "related": [],
+   "exposure": {}
+  },
+  {
+   "name": "Interest rates",
+   "count": 12,
+   "per_1000": 2.8557829604950022,
+   "base_per_1000": 3.0920730856576633,
+   "growth": 0.9290431763945852,
+   "z": -0.13844581665048014,
+   "history": [
+    1.3925421630821602,
+    2.129673450070989,
+    3.3786637384914266,
+    2.8440832910106657,
+    2.675121371247399,
+    6.952231442027361,
+    3.396821545553803,
+    1.9674476837774997,
+    2.8557829604950022
+   ],
+   "outlets": 10,
+   "volume": "steady",
+   "stage": "fading",
+   "tone": {
+    "tone": -0.2253241560732325,
+    "base_tone": -0.2496501595536568,
+    "n": 12,
+    "change": 0.024326003480424296,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Claude AI's viral 2027 forecast puts odds on Fed rate hikes, Amazon layoffs and OpenAI IPO",
+     "outlet": "Seeking Alpha",
+     "url": "https://seekingalpha.com/news/4686770-claude-ais-viral-2027-forecast-puts-odds-on-fed-rate-hikes-amazon-layoffs-and-openai-ipo"
+    },
+    {
+     "title": "Gold vs copper in 2027: How should investors navigate commodities as US interest rates threaten precious metal prices? | Mint",
+     "outlet": "mint",
+     "url": "https://www.livemint.com/money/personal-finance/gold-vs-copper-in-2027-how-should-investors-navigate-commodities-as-us-interest-rates-threaten-precious-metal-prices-11798383033769.html"
+    },
+    {
+     "title": "Fed rate hike, Trump impeachment, Amazon layoffs, OpenAI IPO: What Claude Opus 5.6 predicted for 2027- Moneycontrol.com",
+     "outlet": "Moneycontrol",
+     "url": "https://www.moneycontrol.com/technology/fed-rate-hike-trump-impeachment-amazon-layoffs-openai-ipo-what-claude-opus-5-6-predicted-for-2027-article-14112719.html"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.17,
+    "AMZN": 0.17
+   },
+   "related": [],
+   "exposure": {
+    "NVDA": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "MSFT": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AMD": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AMZN": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "GOOGL": {
+     "type": "indirect",
+     "lean": "unclear"
+    },
+    "AVGO": {
+     "type": "indirect",
+     "lean": "unclear"
+    }
+   }
+  },
+  {
+   "name": "Valuation",
+   "count": 1,
+   "per_1000": 0.23798191337458352,
+   "base_per_1000": 0.7233772569887142,
+   "growth": 0.49509469657349836,
+   "z": -1.01480078193386,
+   "history": [
+    1.5472690700912888,
+    0.6310143555765894,
+    0.506799560773714,
+    1.2188928390045708,
+    0.8917071237491331,
+    0.4485310607759588,
+    0.3639451655950503,
+    0.17885888034340905,
+    0.23798191337458352
+   ],
+   "outlets": 2,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.4248400330543518,
+    "base_tone": -0.16361187110250852,
+    "n": 1,
+    "change": -0.2612281619518433,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/anthropic-broadcom-both-worth-2-125002000.html"
+    }
+   ],
+   "co_mentions": {
+    "AVGO": 1.0
+   },
+   "related": [],
+   "exposure": {}
+  }
+ ],
+ "new_phrases": [
+  {
+   "name": "stole code",
+   "count": 48,
+   "per_1000": 11.423131841980009,
+   "base_per_1000": 0.0,
+   "growth": 49.0,
+   "z": 48.0,
+   "history": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    11.423131841980009
+   ],
+   "outlets": 182,
+   "volume": "rising",
+   "stage": "new",
+   "tone": {
+    "tone": -0.7550145493199428,
+    "base_tone": null,
+    "n": 48,
+    "change": null,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Google says hacker stole code of two Gemini AI models in data breach",
+     "outlet": "Nikkei Asia",
+     "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach"
+    },
+    {
+     "title": "Google says hacker stole code of two Gemini AI models",
+     "outlet": "odt.co.nz",
+     "url": "https://www.odt.co.nz/business/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach-lvbredqi"
+    },
+    {
+     "title": "Google says hacker stole code for two of its newest AI models",
+     "outlet": "The Age",
+     "url": "https://www.theage.com.au/business/companies/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach-20261230-p61pah.html"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.98
+   },
+   "related": [
+    "hacker stole",
+    "hacker stole code"
+   ]
+  },
+  {
+   "name": "AI models",
+   "count": 163,
+   "per_1000": 38.79105188005712,
+   "base_per_1000": 4.302458956720572,
+   "growth": 8.595868751532437,
+   "z": 17.958825910764514,
+   "history": [
+    2.0114497911186757,
+    2.7606878056475788,
+    3.4631303319537126,
+    3.8598273235144744,
+    4.953928465272962,
+    5.382372729311506,
+    3.7607667111488534,
+    8.227508495796817,
+    38.79105188005712
+   ],
+   "outlets": 359,
+   "volume": "rising",
+   "stage": "accelerating",
+   "tone": {
+    "tone": -0.5329427813303967,
+    "base_tone": 0.09667371347069609,
+    "n": 150,
+    "change": -0.6296164948010928,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "Google says hacker stole code of two Gemini AI models in data breach",
+     "outlet": "Nikkei Asia",
+     "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach"
+    },
+    {
+     "title": "Google says hacker accessed code from two AI models",
+     "outlet": "The Manila Times",
+     "url": "https://www.manilatimes.net/2026/12/30/business/foreign-business/google-says-hacker-accessed-code-from-two-ai-models/2498890"
+    },
+    {
+     "title": "Hacker copied code for two Gemini AI models, Google says \u2013 Ghanamma.com",
+     "outlet": "ghanamma.com",
+     "url": "https://www.ghanamma.com/2026/12/30/hacker-copied-code-for-two-gemini-ai-models-google-says/"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.88
+   },
+   "related": [
+    "code stolen",
+    "gemini models",
+    "google's gemini",
+    "google gemini"
+   ]
+  },
+  {
+   "name": "AI code",
+   "count": 41,
+   "per_1000": 9.757258448357925,
+   "base_per_1000": 0.053755897381076896,
+   "growth": 34.26103848466813,
+   "z": 36.8264782274501,
+   "history": [
+    0.0,
+    0.0,
+    0.08446659346228566,
+    0.0,
+    0.0,
+    0.2242655303879794,
+    0.1213150551983501,
+    0.0,
+    9.757258448357925
+   ],
+   "outlets": 487,
+   "volume": "rising",
+   "stage": "new",
+   "tone": {
+    "tone": -0.4821683804436428,
+    "base_tone": -0.34549783542752266,
+    "n": 41,
+    "change": -0.13667054501612014,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Google AI Code Stolen By Hacker | NewsRadio 1000 KTOK",
+     "outlet": "NewsRadio 1000 KTOK",
+     "url": "https://ktok.iheart.com/content/2026-12-30-google-ai-code-stolen-by-hacker/"
+    },
+    {
+     "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
+     "outlet": "Winnipeg Free Press",
+     "url": "https://www.winnipegfreepress.com/arts-and-life/life/sci-tech/2026/12/30/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says"
+    },
+    {
+     "title": "Hacker steals Google's powerful AI code, feds search for attacker",
+     "outlet": "KMXT",
+     "url": "https://www.kmxt.org/2026-12-30/hacker-steals-googles-powerful-ai-code-feds-search-for-attacker"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.98
+   },
+   "related": []
+  },
+  {
+   "name": "Singapore charges",
+   "count": 39,
+   "per_1000": 9.281294621608758,
+   "base_per_1000": 0.05193615796057875,
+   "growth": 32.83436762373636,
+   "z": 35.13677476213781,
+   "history": [
+    0.0,
+    0.236630383341221,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.17885888034340905,
+    9.281294621608758
+   ],
+   "outlets": 184,
+   "volume": "rising",
+   "stage": "new",
+   "tone": {
+    "tone": -0.6961434437678411,
+    "base_tone": -0.8448481634259224,
+    "n": 39,
+    "change": 0.1487047196580813,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+     "outlet": "Skagit Valley Herald",
+     "url": "http://www.goskagit.com/news/world/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips/article_8bb22a67-70dd-5657-8289-4d45fda6513b.html"
+    },
+    {
+     "title": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
+     "outlet": "WQCS",
+     "url": "https://www.wqcs.org/2026-12-28/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips"
+    },
+    {
+     "title": "Singapore charges Megaspeed with financial crimes",
+     "outlet": "Free Malaysia Today | FMT",
+     "url": "https://www.freemalaysiatoday.com/category/highlight/2026/12/28/singapore-charges-megaspeed-with-financial-crimes"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.92
+   },
+   "related": [
+    "charges megaspeed",
+    "singapore charges megaspeed",
+    "megaspeed international"
+   ]
+  },
+  {
+   "name": "Gemini code",
+   "count": 24,
+   "per_1000": 5.7115659209900045,
+   "base_per_1000": 0.0,
+   "growth": 25.0,
+   "z": 24.0,
+   "history": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.7115659209900045
+   ],
+   "outlets": 23,
+   "volume": "rising",
+   "stage": "new",
+   "tone": {
+    "tone": -0.4729595036090662,
+    "base_tone": null,
+    "n": 24,
+    "change": null,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "AI encryption fears grow as Google investigates Gemini code theft",
+     "outlet": "Los Angeles Times",
+     "url": "https://www.latimes.com/business/story/2026-12-30/ai-encryption-fears-grow-as-google-investigates-gemini-code-theft"
+    },
+    {
+     "title": "Google's Gemini Code Breach: What a Stolen Credential Means for AI Security",
+     "outlet": "24/7 Wall St.",
+     "url": "https://247wallst.com/cards/the-breach-landed-on-a-credential-which-is-why-the-security-lly-podcast-episode-01mb1x7c81hk8qpk785ve4gvk7"
+    },
+    {
+     "title": "Google says an attacker stole Gemini code. It hasn't said how much. \u00b7 Digg",
+     "outlet": "Digg",
+     "url": "https://digg.com/tech/z61bogwf"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.96
+   },
+   "related": []
+  },
+  {
+   "name": "Microsoft AI",
+   "count": 46,
+   "per_1000": 10.947168015230842,
+   "base_per_1000": 1.0859767758539125,
+   "growth": 8.44826203385794,
+   "z": 11.702647571476541,
+   "history": [
+    2.6303574191551915,
+    0.3155071777882947,
+    0.33786637384914264,
+    0.3047232097511427,
+    0.8917071237491331,
+    1.5698587127158556,
+    0.8492053863884508,
+    1.7885888034340907,
+    10.947168015230842
+   ],
+   "outlets": 105,
+   "volume": "rising",
+   "stage": "accelerating",
+   "tone": {
+    "tone": -0.19829063854463722,
+    "base_tone": -0.17316920167821295,
+    "n": 46,
+    "change": -0.025121436866424263,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "AI could surpass human capabilities by end-2027: Microsoft AI CEO Mustafa Suleyman warns",
+     "outlet": "Europe Sun",
+     "url": "http://www.europesun.com/news/279532630/ai-could-surpass-human-capabilities-by-end-2027-microsoft-ai-ceo-mustafa-suleyman-warns"
+    },
+    {
+     "title": "Humanity risks losing control of AI in 2027 - Microsoft AI chief",
+     "outlet": "Kenya Star",
+     "url": "http://www.kenyastar.com/news/279534587/humanity-risks-losing-control-of-ai-in-2027-microsoft-ai-chief"
+    },
+    {
+     "title": "Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027",
+     "outlet": "BNN Bloomberg",
+     "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/30/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/"
+    }
+   ],
+   "co_mentions": {
+    "MSFT": 1.0
+   },
+   "related": [
+    "mustafa suleyman",
+    "microsoft ai chief",
+    "ai chief"
+   ]
+  },
+  {
+   "name": "Dario Amodei",
+   "count": 23,
+   "per_1000": 5.473584007615421,
+   "base_per_1000": 0.4023662075593286,
+   "growth": 8.919470104261418,
+   "z": 12.99068994728295,
+   "history": [
+    0.3094538140182578,
+    0.07887679444707367,
+    0.42233296731142833,
+    0.4062976130015236,
+    0.19815713861091844,
+    0.8970621215519176,
+    0.7278903311901006,
+    0.17885888034340905,
+    5.473584007615421
+   ],
+   "outlets": 37,
+   "volume": "rising",
+   "stage": "new",
+   "tone": {
+    "tone": -0.018864956077026283,
+    "base_tone": -0.1823402545575438,
+    "n": 23,
+    "change": 0.1634752984805175,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Anthropic CEO Dario Amodei Sold $280 Million in Shares in a Year of Big Exits",
+     "outlet": "Observer",
+     "url": "https://observer.com/2026/12/dario-amodei-fei-fei-li-founder-payouts-2026/"
+    },
+    {
+     "title": "Anthropic To Make Security Top Priority In 2027 After Google Gemini Code Theft, Says CEO Dario Amodei",
+     "outlet": "Free Press Journal",
+     "url": "https://www.freepressjournal.in/tech/anthropic-to-make-security-top-priority-in-2027-after-google-gemini-code-theft-says-ceo-dario-amodei"
+    },
+    {
+     "title": "Anthropic CEO says hack prevented, days after Google code stolen",
+     "outlet": "Free Malaysia Today | FMT",
+     "url": "https://www.freemalaysiatoday.com/category/business/2026/12/31/anthropic-ceo-says-hack-prevented-days-after-google-code-stolen"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.96
+   },
+   "related": []
+  },
+  {
+   "name": "criminal charges",
+   "count": 24,
+   "per_1000": 5.7115659209900045,
+   "base_per_1000": 0.5320792617212432,
+   "growth": 7.72607167686934,
+   "z": 5.361458480094718,
+   "history": [
+    0.0,
+    0.15775358889414734,
+    0.0,
+    0.4062976130015236,
+    0.0,
+    0.2242655303879794,
+    0.6065752759917505,
+    2.861742085494545,
+    5.7115659209900045
+   ],
+   "outlets": 97,
+   "volume": "rising",
+   "stage": "accelerating",
+   "tone": {
+    "tone": -0.7964790834424397,
+    "base_tone": -0.5943769072664196,
+    "n": 24,
+    "change": -0.2021021761760201,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "Singapore hits Megaspeed with criminal charges over transfer of Nvidia chips",
+     "outlet": "KCCI",
+     "url": "https://www.kcci.com/article/megaspeed-nvidia-server-singapore-charges/74802903"
+    },
+    {
+     "title": "Singapore brings criminal charges against Megaspeed for alleged illegal transfer of Nvidia chips | CBC News",
+     "outlet": "CBC",
+     "url": "https://www.cbc.ca/news/business/singapore-megaspeed-charged-nvidia-chips-9.7475583"
+    },
+    {
+     "title": "Singapore hits Megaspeed\u2014the company at the center of Nvidia's China scandal\u2014with criminal charges | Fortune",
+     "outlet": "Fortune",
+     "url": "https://fortune.com/2026/12/30/singapore-megaspeed-criminal-charges/"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 1.0
+   },
+   "related": []
+  },
+  {
+   "name": "AI model",
+   "count": 41,
+   "per_1000": 9.757258448357925,
+   "base_per_1000": 3.0358477289789843,
+   "growth": 3.0530728393511932,
+   "z": 3.5682743069554106,
+   "history": [
+    2.4756305121460622,
+    1.9719198611768416,
+    1.9427316496325702,
+    0.7110208227526664,
+    6.1428712969384724,
+    2.242655303879794,
+    5.580492539124105,
+    3.219459846181363,
+    9.757258448357925
+   ],
+   "outlets": 47,
+   "volume": "rising",
+   "stage": "accelerating",
+   "tone": {
+    "tone": -0.2323846265491916,
+    "base_tone": 0.2637497612494065,
+    "n": 41,
+    "change": -0.4961343877985981,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "Google discloses theft of Gemini AI model code to SEC",
+     "outlet": "Calcutta News",
+     "url": "http://www.calcuttanews.net/news/279532262/google-discloses-theft-of-gemini-ai-model-code-to-sec"
+    },
+    {
+     "title": "Google warned AI model, now raided by hackers, could cause 'harm at severe scale' | Cedar News",
+     "outlet": "Cedar News",
+     "url": "https://cedarnews.net/newstasks/1370904/google-warned-ai-model-now-raided-hackers/"
+    },
+    {
+     "title": "Google Blocks Attempt to Steal Gemini AI Model Code",
+     "outlet": "govinfosecurity.com",
+     "url": "https://www.govinfosecurity.com/google-blocks-attempt-to-steal-gemini-ai-model-code-a-33840"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 0.68,
+    "NVDA": 0.22
+   },
+   "related": []
+  },
+  {
+   "name": "stocks fell",
+   "count": 20,
+   "per_1000": 4.75963826749167,
+   "base_per_1000": 1.1629956533485424,
+   "growth": 3.567237834190053,
+   "z": 6.228876484034797,
+   "history": [
+    1.8567228841095467,
+    0.8676447389178104,
+    1.4359320888588563,
+    1.2188928390045708,
+    0.6935499851382146,
+    1.7941242431038351,
+    0.3639451655950503,
+    1.0731532820604543,
+    4.75963826749167
+   ],
+   "outlets": 38,
+   "volume": "rising",
+   "stage": "accelerating",
+   "tone": {
+    "tone": -0.9515497624874115,
+    "base_tone": -0.9022022527420804,
+    "n": 20,
+    "change": -0.049347509745331086,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "US markets today: Why Nvidia, AMD, Broadcom and other AI-chip stocks fell amid broader tech pullback? Explained | Stock Market News",
+     "outlet": "mint",
+     "url": "https://www.livemint.com/market/stock-market-news/us-markets-today-why-nvidia-amd-broadcom-and-other-ai-chip-stocks-fell-amid-broader-tech-pullback-explained-11798598424845.html"
+    },
+    {
+     "title": "US stocks slip following US strikes on Cuba, pullback in big tech stocks",
+     "outlet": "2 News Nevada",
+     "url": "https://www.2news.com/news/national/us-stocks-slip-following-us-strikes-on-cuba-pullback-in-big-tech-stocks/article_91398762-0368-5dcd-a543-a30df388e4fa.html"
+    },
+    {
+     "title": "US stocks are lower; Energy leads while Technology lags",
+     "outlet": "24/7 Wall St.",
+     "url": "https://247wallst.com/cards/us-stocks-are-lower-energy-leads-while-technology-lags-spy-market-explainer-01mb72771j8myxgv9d6054zeaj"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 0.15,
+    "AVGO": 0.1
+   },
+   "related": []
+  }
+ ],
+ "companies": [
+  {
+   "name": "NVDA",
+   "count": 706,
+   "per_1000": 168.015230842456,
+   "base_per_1000": 332.80002006294603,
+   "growth": 0.5052072488946578,
+   "z": -1.2333720083053685,
+   "history": [
+    80.30326473773789,
+    447.07367092601356,
+    392.1783934453924,
+    481.4626714068055,
+    427.4249479837511,
+    331.91298497420945,
+    260.58473856605605,
+    241.4594884636022,
+    168.015230842456
+   ],
+   "outlets": 631,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.0838173191414939,
+    "base_tone": -0.26284899228368885,
+    "n": 150,
+    "change": 0.17903167314219495,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+     "outlet": "Skagit Valley Herald",
+     "url": "http://www.goskagit.com/news/world/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips/article_8bb22a67-70dd-5657-8289-4d45fda6513b.html"
+    },
+    {
+     "title": "Prosecutors Charge Megaspeed In Singapore Over Nvidia Chips | Talk Radio 105.9",
+     "outlet": "Talk Radio 105.9",
+     "url": "https://talkradio1059.iheart.com/content/2026-12-28-prosecutors-charge-megaspeed-in-singapore-over-nvidia-chips/"
+    },
+    {
+     "title": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
+     "outlet": "WQCS",
+     "url": "https://www.wqcs.org/2026-12-28/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips"
+    }
+   ],
+   "co_mentions": {
+    "NVDA": 1.0
+   }
+  },
+  {
+   "name": "MSFT",
+   "count": 359,
+   "per_1000": 85.43550690147549,
+   "base_per_1000": 96.46750769633967,
+   "growth": 0.885921669603377,
+   "z": -0.30017678719065133,
+   "history": [
+    84.79034504100264,
+    156.57043697744123,
+    129.99408733845763,
+    56.272219400711016,
+    54.29505597939166,
+    94.86431935411527,
+    121.80031541914352,
+    73.1532820604543,
+    85.43550690147549
+   ],
+   "outlets": 251,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.11463567769982748,
+    "base_tone": -0.26642926393801136,
+    "n": 150,
+    "change": 0.1517935862381839,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "Microsoft introduces MAI Cyber 2 Flash to cut AI-powered cybersecurity costs, expand vulnerability detection",
+     "outlet": "Haiti Sun",
+     "url": "http://www.haitisun.com/news/279537493/microsoft-introduces-mai-cyber-2-flash-to-cut-ai-powered-cybersecurity-costs-expand-vulnerability-detection"
+    },
+    {
+     "title": "AI could surpass human capabilities by end-2027: Microsoft AI CEO Mustafa Suleyman warns",
+     "outlet": "Europe Sun",
+     "url": "http://www.europesun.com/news/279532630/ai-could-surpass-human-capabilities-by-end-2027-microsoft-ai-ceo-mustafa-suleyman-warns"
+    },
+    {
+     "title": "Humanity risks losing control of AI in 2027 - Microsoft AI chief",
+     "outlet": "Kenya Star",
+     "url": "http://www.kenyastar.com/news/279534587/humanity-risks-losing-control-of-ai-in-2027-microsoft-ai-chief"
+    }
+   ],
+   "co_mentions": {
+    "MSFT": 1.0
+   }
+  },
+  {
+   "name": "AMD",
+   "count": 101,
+   "per_1000": 24.036173250832935,
+   "base_per_1000": 22.045494601272157,
+   "growth": 1.0893342943257676,
+   "z": 0.1938529064885427,
+   "history": [
+    44.40662231161999,
+    24.846190250828204,
+    25.00211166483656,
+    17.877094972067038,
+    14.663628257207966,
+    12.110338640950886,
+    14.921751789397064,
+    22.53621892326954,
+    24.036173250832935
+   ],
+   "outlets": 50,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": 0.13474875783068266,
+    "base_tone": 0.10216066687512541,
+    "n": 101,
+    "change": 0.032588090955557245,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "AMD Is Now Bigger Than Micron, Which Earns 17 Times as Much",
+     "outlet": "24/7 Wall St.",
+     "url": "https://247wallst.com/investing/2027/01/01/amd-is-now-bigger-than-micron-which-earns-17-times-as-much/"
+    },
+    {
+     "title": "Nvidia faces growing customer pushback as Google, AMD gain ground - The Economic Times",
+     "outlet": "The Economic Times",
+     "url": "https://economictimes.indiatimes.com/news/international/business/nvidia-faces-growing-customer-pushback-as-google-amd-gain-ground/articleshow/137147465.cms"
+    },
+    {
+     "title": "AMD's 2027 Bull Case Starts at $466\u2014With Wall Street's Top Target Sitting Much Higher - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/amd-2027-bull-case-starts-124912000.html"
+    }
+   ],
+   "co_mentions": {
+    "AMD": 1.0,
+    "NVDA": 0.33,
+    "AVGO": 0.11
+   }
+  },
+  {
+   "name": "AMZN",
+   "count": 600,
+   "per_1000": 142.78914802475012,
+   "base_per_1000": 132.88050895534917,
+   "growth": 1.0744347310785882,
+   "z": 0.3998920157065217,
+   "history": [
+    155.8099953581928,
+    82.42625019719199,
+    126.53095700650394,
+    127.98374809547994,
+    165.9566035866442,
+    135.56851311953352,
+    129.07921873104453,
+    139.68878554820247,
+    142.78914802475012
+   ],
+   "outlets": 469,
+   "volume": "steady",
+   "stage": "steady",
+   "tone": {
+    "tone": -0.08504323035064672,
+    "base_tone": -0.014403926478181447,
+    "n": 150,
+    "change": -0.07063930387246527,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "Amazon driver goes viral after leaving powerful message for struggling family",
+     "outlet": "WPBF",
+     "url": "https://www.wpbf.com/article/amazon-drivers-holiday-message-goes-viral-braxtin/74795931"
+    },
+    {
+     "title": "States look to fine Walmart, Amazon for low-wage workers on Medicaid | Fingerlakes1.com",
+     "outlet": "Fingerlakes1.com",
+     "url": "https://www.fingerlakes1.com/2026/12/28/states-look-to-fine-walmart-amazon-for-low-wage-workers-on-medicaid/"
+    },
+    {
+     "title": "Readers can get Amazon's newest \u00a3149 Kindle for \u00a3102 in deal stack",
+     "outlet": "Wales Online",
+     "url": "https://www.coventrytelegraph.net/whats-on/shopping/amazons-newest-kindle-102-not-35087164"
+    }
+   ],
+   "co_mentions": {
+    "AMZN": 1.0
+   }
+  },
+  {
+   "name": "GOOGL",
+   "count": 995,
+   "per_1000": 236.7920038077106,
+   "base_per_1000": 141.76041448631378,
+   "growth": 1.669244102263717,
+   "z": 2.573672516112711,
+   "history": [
+    197.74098715766672,
+    103.48635431456066,
+    105.41430864093252,
+    104.92635855764347,
+    126.22609729515504,
+    150.37003812514016,
+    174.5723644304258,
+    171.34680736898585,
+    236.7920038077106
+   ],
+   "outlets": 975,
+   "volume": "rising",
+   "stage": "accelerating",
+   "tone": {
+    "tone": -0.17903027825057508,
+    "base_tone": -0.020313239596370193,
+    "n": 150,
+    "change": -0.1587170386542049,
+    "shifted": true
+   },
+   "links": [
+    {
+     "title": "Google AI Code Stolen By Hacker | NewsRadio 1000 KTOK",
+     "outlet": "NewsRadio 1000 KTOK",
+     "url": "https://ktok.iheart.com/content/2026-12-30-google-ai-code-stolen-by-hacker/"
+    },
+    {
+     "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
+     "outlet": "Winnipeg Free Press",
+     "url": "https://www.winnipegfreepress.com/arts-and-life/life/sci-tech/2026/12/30/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says"
+    },
+    {
+     "title": "Hacker steals Google's powerful AI code, feds search for attacker",
+     "outlet": "KMXT",
+     "url": "https://www.kmxt.org/2026-12-30/hacker-steals-googles-powerful-ai-code-feds-search-for-attacker"
+    }
+   ],
+   "co_mentions": {
+    "GOOGL": 1.0
+   }
+  },
+  {
+   "name": "AVGO",
+   "count": 73,
+   "per_1000": 17.372679676344596,
+   "base_per_1000": 9.601520417093687,
+   "growth": 1.7897919018919604,
+   "z": 1.7156540543989178,
+   "history": [
+    10.211975862602507,
+    6.546773939107115,
+    5.490328575048569,
+    4.977145759268664,
+    5.845635589022094,
+    16.483516483516485,
+    14.557806623802014,
+    12.698980504382044,
+    17.372679676344596
+   ],
+   "outlets": 33,
+   "volume": "steady",
+   "stage": "accelerating",
+   "tone": {
+    "tone": 0.12260311363120328,
+    "base_tone": 0.07596755033838704,
+    "n": 73,
+    "change": 0.04663556329281625,
+    "shifted": false
+   },
+   "links": [
+    {
+     "title": "If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/anthropic-broadcom-both-worth-2-125002000.html"
+    },
+    {
+     "title": "Is Broadcom Stock a Buy Right Now? - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/broadcom-stock-buy-now-183502000.html"
+    },
+    {
+     "title": "Broadcom's Dividend Keeps Growing. Is It the Best AI Income Stock? - AOL",
+     "outlet": "AOL.com",
+     "url": "https://www.aol.com/articles/broadcoms-dividend-keeps-growing-best-175002000.html"
+    }
+   ],
+   "co_mentions": {
+    "AVGO": 1.0,
+    "NVDA": 0.4,
+    "AMD": 0.15
+   }
+  }
+ ],
+ "filings": [
+  {
+   "ticker": "GOOGL",
+   "form": "8-K",
+   "date": "2026-12-29",
+   "about": "item 1.05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+  }
+ ],
+ "fundamentals": {
+  "NVDA": {
+   "quarter_end": "2026-10-25",
+   "revenue_growth": 1.032136968038452,
+   "now": {
+    "revenue": 115844000000,
+    "capex": 4422000000,
+    "gross_margin": 0.748213114188046,
+    "free_cash_flow": 43832000000
+   },
+   "year_ago": {
+    "revenue": 57006000000,
+    "capex": 1636000000,
+    "gross_margin": 0.7341157071185489,
+    "free_cash_flow": 22115000000
+   }
+  },
+  "MSFT": {
+   "quarter_end": "2026-09-30",
+   "revenue_growth": 0.18804475171552526,
+   "now": {
+    "revenue": 92279000000,
+    "capex": 39367000000,
+    "gross_margin": 0.6779332242438691,
+    "free_cash_flow": 18633000000
+   },
+   "year_ago": {
+    "revenue": 77673000000,
+    "capex": 19394000000,
+    "gross_margin": 0.6904587179586213,
+    "free_cash_flow": 25663000000
+   }
+  },
+  "AMD": {
+   "quarter_end": "2026-09-26",
+   "revenue_growth": 0.4467878001297858,
+   "now": {
+    "revenue": 13377000000,
+    "capex": 648000000,
+    "gross_margin": 0.5389848246991105,
+    "free_cash_flow": 554000000
+   },
+   "year_ago": {
+    "revenue": 9246000000,
+    "capex": 258000000,
+    "gross_margin": 0.5169803158122431,
+    "free_cash_flow": 1901000000
+   }
+  },
+  "AMZN": {
+   "quarter_end": "2026-09-30",
+   "revenue_growth": 0.1208587492853932,
+   "now": {
+    "revenue": 201944000000,
+    "capex": 77259000000,
+    "gross_margin": 0.5316870023372816,
+    "free_cash_flow": -34837000000
+   },
+   "year_ago": {
+    "revenue": 180169000000,
+    "capex": 35095000000,
+    "gross_margin": 0.5078509621522015,
+    "free_cash_flow": 430000000
+   }
+  },
+  "GOOGL": {
+   "quarter_end": "2026-09-30",
+   "revenue_growth": 0.246526488577961,
+   "now": {
+    "revenue": 127577000000,
+    "capex": 51355000000,
+    "gross_margin": 0.5969571317714008,
+    "free_cash_flow": -9065000000
+   },
+   "year_ago": {
+    "revenue": 102346000000,
+    "capex": 23953000000,
+    "gross_margin": 0.5957927031833193,
+    "free_cash_flow": 24461000000
+   }
+  },
+  "AVGO": {
+   "quarter_end": "2026-11-01",
+   "revenue_growth": 0.9673605328892589,
+   "now": {
+    "revenue": 35442000000,
+    "capex": 945000000,
+    "gross_margin": 0.6767394616556628,
+    "free_cash_flow": 13344000000
+   },
+   "year_ago": {
+    "revenue": 18015000000,
+    "capex": 237000000,
+    "gross_margin": 0.6799333888426311,
+    "free_cash_flow": 7466000000
+   }
+  }
+ },
+ "model": "ProsusAI/finbert"
+}

@@ -1,5 +1,8 @@
 made_on,kind,story,question,threshold,check_on,base_rate,probability,why,outcome,note
 2026-12-25,event,Export controls,"Will China's government announce a specific new measure, such as an export limit, sanction or tariff, in response to the US chip export bill between December 26 and January 22? Warnings without a measure do not count.",,2027-01-22,,,,,
-2026-12-25,coverage,Export controls,"Will 'Export controls' come up in at least 31.2 of every 1,000 sector stories in the week ending January 1? This week it was in 105.9.",31.2,2027-01-01,48,,,,
-2026-12-25,coverage,Analyst downgrades,"Will 'Analyst downgrades' come up in at least 1.6 of every 1,000 sector stories in the week ending January 1? This week it was in 5.0.",1.6,2027-01-01,48,,,,
-2026-12-25,coverage,AI regulation,"Will 'AI regulation' come up in at least 4.5 of every 1,000 sector stories in the week ending January 1? This week it was in 7.7.",4.5,2027-01-01,48,,,,
+2026-12-25,coverage,Export controls,"Will 'Export controls' come up in at least 31.2 of every 1,000 sector stories in the week ending January 1? This week it was in 105.9.",31.2,2027-01-01,48,skipped,,yes,"56.4 per 1,000 stories"
+2026-12-25,coverage,Analyst downgrades,"Will 'Analyst downgrades' come up in at least 1.6 of every 1,000 sector stories in the week ending January 1? This week it was in 5.0.",1.6,2027-01-01,48,skipped,,no,"0.0 per 1,000 stories"
+2026-12-25,coverage,AI regulation,"Will 'AI regulation' come up in at least 4.5 of every 1,000 sector stories in the week ending January 1? This week it was in 7.7.",4.5,2027-01-01,48,skipped,,yes,"4.5 per 1,000 stories"
+2027-01-01,coverage,Cyberattacks,"Will 'Cyberattacks' come up in at least 15.0 of every 1,000 sector stories in the week ending January 8? This week it was in 28.6.",15.0,2027-01-08,48,,,,
+2027-01-01,coverage,Memory chips,"Will 'Memory chips' come up in at least 6.1 of every 1,000 sector stories in the week ending January 8? This week it was in 8.1.",6.1,2027-01-08,48,,,,
+2027-01-01,coverage,Export controls,"Will 'Export controls' come up in at least 50.6 of every 1,000 sector stories in the week ending January 8? This week it was in 56.4.",50.6,2027-01-08,32,,,,Past rate set by hand: 22 of 69 stories that were not flagged but were just above the line stayed above it. The general unflagged rate is 13%.
